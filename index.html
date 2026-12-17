@@ -26,6 +26,7 @@
   --accent: #86A7FF; --accent-ink: #0B1220; --soft: #1A2744; --award: #F5B861; --award-bg: #2A2010;
   color-scheme: dark;
 }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
@@ -141,6 +142,48 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .pub { grid-template-columns: minmax(0, 1fr); }
   .name { font-size: 19px; }
 }
+
+/* Certificates thumbnails, viewer, charts */
+.evrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.evrow .meta { margin-right: 4px; }
+.thumb { width: 92px; height: 66px; padding: 0; border: 1px solid var(--line); background: var(--surface); cursor: pointer; overflow: hidden; border-radius: 4px; position: relative; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.thumb:hover { border-color: var(--accent); }
+.thumb .pdf { position: absolute; right: 3px; bottom: 3px; font: 500 10px/1 var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 3px 4px; border-radius: 2px; }
+#lb { position: fixed; inset: 0; z-index: 50; background: rgba(6, 10, 18, 0.82); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+#lb .panel { background: var(--surface); color: var(--ink); max-width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); }
+#lb header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+#lb h5 { margin: 0; font: 600 15px/1.3 var(--font-body); min-width: 0; }
+#lb .acts { display: flex; gap: 8px; align-items: center; }
+#lb .acts a, #lb .acts button { font: 500 13px/1 var(--font-body); padding: 9px 12px; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); background: transparent; text-decoration: none; cursor: pointer; }
+#lb .acts button { border-color: var(--line); color: var(--ink); }
+#lb .imgbox { overflow: auto; padding: 12px; background: var(--bg); min-height: 0; }
+#lb img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+.chart { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; min-width: 0; }
+.chart h4 { margin: 0 0 2px; }
+.chart .meta { margin-bottom: 8px; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.chart text.v { fill: var(--ink); font-weight: 500; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .ln { stroke: var(--accent); stroke-width: 2; fill: none; }
+.chart .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.chart .pt.last { fill: var(--award); }
+.scroll { overflow-x: auto; }
+.scroll svg { min-width: 760px; }
+.g-edu { fill: var(--award); } .g-work { fill: var(--accent); } .g-rem { fill: var(--accent); opacity: 0.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.legend .g-work { background: var(--accent); } .legend .g-rem { background: var(--accent); opacity: 0.5; } .legend .g-edu { background: var(--award); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+td.bar { min-width: 130px; width: 40%; }
+td.bar i { display: block; height: 8px; background: var(--accent); border-radius: 2px; }
+th.barh { width: 40%; }
+.mx td, .mx th { text-align: center; }
+.mx td:first-child, .mx th:first-child { text-align: left; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.dot.off { background: transparent; border: 1px solid var(--line); }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <header class="top">
@@ -178,21 +221,30 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   </div></section>
 
   <section class="blk"><div class="wrap row">
+    <h2>Grades over time</h2>
+    <div class="charts">
+      <div class="chart"><h4>MSc cumulative GPA</h4><p class="meta">After each semester, out of 4.00</p><div class="lc" data-labels="Sem 1,Sem 2,Sem 3,Sem 4,Final" data-values="3.70,3.85,3.68,3.76,3.82" data-min="3.4" data-max="4.0"></div></div>
+      <div class="chart"><h4>BSc cumulative GPA</h4><p class="meta">After each semester, out of 4.00</p><div class="lc" data-labels="S1,S2,S3,S4,S5,S6,S7,Final" data-values="3.52,3.68,3.69,3.77,3.76,3.74,3.71,3.65" data-min="3.4" data-max="4.0"></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
     <h2>PhD</h2>
     <div class="entry">
       <div class="when">May 2024 – present<br>Penang, Malaysia</div>
       <div>
         <h3>PhD in Imaging and Computer Vision</h3>
         <p class="org">Universiti Sains Malaysia (USM), School of Electrical and Electronic Engineering</p>
-        <p class="body ink">My research asks how to train accurate vision models when labelled images are hard to get. I use generative adversarial networks (GANs) to create synthetic training images and test whether they improve recognition, with animal farming as the application. Broiler chicken behaviour is my main case study.</p>
+        <p class="body ink">My research asks how to train accurate vision models when labelled images are hard to get. I use generative adversarial networks (GANs) to create synthetic training images and test whether they improve recognition, with animal farming as the application. Broiler chicken behavior is my main case study.</p>
         <ul class="l">
           <li>Analysing deep and machine learning algorithms, particularly those used in generative AI.</li>
-          <li>Designing GAN-based data augmentation methods, including SRGAN-based synthetic images for behaviour recognition.</li>
+          <li>Designing GAN-based data augmentation methods, including SRGAN-based synthetic images for behavior recognition.</li>
           <li>Built AI-driven robot control on ROS 1 and ROS 2.</li>
           <li>Wrote two literature reviews, now cited 111 times between them, and presented at national and international conferences.</li>
           <li>Joined USM events: committee member of the 1st National Electrical and Electronic Postgraduate Colloquium 2024, and participant in the Malaysia Inventor and Innovator Convention 2024.</li>
         </ul>
-        <div class="tags" style="margin-top:14px"><span class="tag">GANs</span><span class="tag">Data augmentation</span><span class="tag">Behaviour recognition</span><span class="tag">ROS 2</span><span class="tag">PyTorch</span></div>
+        <div class="tags" style="margin-top:14px"><span class="tag">GANs</span><span class="tag">Data augmentation</span><span class="tag">Behavior recognition</span><span class="tag">ROS 2</span><span class="tag">PyTorch</span></div>
+<div class="ev-host" data-evs="rovisp_award ceii neepc"></div>
       </div>
     </div>
   </div></section>
@@ -255,6 +307,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </ul>
       </div>
       <p class="meta">Google Scholar, captured 16 December 2026: 113 citations, h-index 2, i10-index 2. Quartiles as shown by Scholar's journal rankings.</p>
+<div class="ev-host" data-evs="scholar rovisp_paper"></div>
     </div>
   </div></section>
 
@@ -268,22 +321,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <p class="org">Mirpur University of Science and Technology (MUST) · 895 of 1100 marks · 81.4%</p>
           <p class="body ink"><strong>Thesis: unconstrained face recognition using infrared images (90%).</strong> Surveillance video contains many non-frontal faces, especially looking up or down, and most face recognition algorithms perform worse on them. I built a 3D face model from a high-resolution frontal 2D face, then synthesised virtual faces in different poses for training. Faces were cropped from the original and virtual images after pose variation. I then compared classical algorithms and deep learning algorithms on infrared images taken in unconstrained conditions.</p>
           <p class="body">Supervisor: Engr. Asif Raza Butt. The work was later published in the International Journal of Image and Graphics.</p>
+<div class="ev-host" data-evs="degree_msc tr_msc"></div>
         </div>
       </div>
       <div class="tw">
         <table>
-          <thead><tr><th>Course</th><th class="n">Marks</th><th>Grade</th></tr></thead>
+          <thead><tr><th>Course</th><th class="n">Marks</th><th class="barh"></th><th>Grade</th></tr></thead>
           <tbody>
-            <tr><td>Digital Image Processing</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>Semiconductor Device Physics</td><td class="n">72</td><td>B</td></tr>
-            <tr><td>Semiconductor Processing</td><td class="n">82</td><td>A</td></tr>
-            <tr><td>Linear Control System</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>Photonic Devices</td><td class="n">72</td><td>B</td></tr>
-            <tr><td>Advanced Microprocessor Based Systems</td><td class="n">70</td><td>B</td></tr>
-            <tr><td>Data and Computer Communication</td><td class="n">83</td><td>A</td></tr>
-            <tr><td>Solid State Electronics</td><td class="n">86</td><td>A</td></tr>
-            <tr><td>Thesis</td><td class="n">90</td><td>A</td></tr>
-            <tr><td>Reading and Conferences</td><td class="n">90</td><td>A</td></tr>
+            <tr><td>Digital Image Processing</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>Semiconductor Device Physics</td><td class="n">72</td><td class="bar"><i style="width:72%"></i></td><td>B</td></tr>
+            <tr><td>Semiconductor Processing</td><td class="n">82</td><td class="bar"><i style="width:82%"></i></td><td>A</td></tr>
+            <tr><td>Linear Control System</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>Photonic Devices</td><td class="n">72</td><td class="bar"><i style="width:72%"></i></td><td>B</td></tr>
+            <tr><td>Advanced Microprocessor Based Systems</td><td class="n">70</td><td class="bar"><i style="width:70%"></i></td><td>B</td></tr>
+            <tr><td>Data and Computer Communication</td><td class="n">83</td><td class="bar"><i style="width:83%"></i></td><td>A</td></tr>
+            <tr><td>Solid State Electronics</td><td class="n">86</td><td class="bar"><i style="width:86%"></i></td><td>A</td></tr>
+            <tr><td>Thesis</td><td class="n">90</td><td class="bar"><i style="width:90%"></i></td><td>A</td></tr>
+            <tr><td>Reading and Conferences</td><td class="n">90</td><td class="bar"><i style="width:90%"></i></td><td>A</td></tr>
           </tbody>
         </table>
       </div>
@@ -300,25 +354,26 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <p class="org">Mirpur University of Science and Technology (MUST) · 3289 of 4250 marks · AJ&amp;K Merit Scholarship</p>
           <p class="body ink"><strong>Final year project: integration of renewable energy sources for hybrid train operation.</strong> The aim was to fit micro- and nano-level distributed renewable sources on a train: nano-scale piezoelectric generators, micro-scale wind turbines and small solar panels. The generators were wired in series and parallel combinations to reach the required output, and all sources were integrated to power the train. Supervisor: Dr. Saeed Ahmed. The project received ICT R&amp;D funding in 2012.</p>
           <p class="body">Semester GPAs ranged from 3.50 to 4.00, with a perfect 4.00 in the fourth semester.</p>
+<div class="ev-host" data-evs="degree_bsc tr_bsc"></div>
         </div>
       </div>
       <div class="tw">
         <table>
-          <thead><tr><th>Selected courses</th><th class="n">Marks</th><th>Grade</th></tr></thead>
+          <thead><tr><th>Selected courses</th><th class="n">Marks</th><th class="barh"></th><th>Grade</th></tr></thead>
           <tbody>
-            <tr><td>Digital System</td><td class="n">87</td><td>A</td></tr>
-            <tr><td>Logic Design and Switching Theory</td><td class="n">86</td><td>A</td></tr>
-            <tr><td>Advanced Programming Languages</td><td class="n">86</td><td>A</td></tr>
-            <tr><td>Linear Control Systems</td><td class="n">85</td><td>A</td></tr>
-            <tr><td>Microprocessor Theory and Application</td><td class="n">84</td><td>A</td></tr>
-            <tr><td>Linear Transforms and Network Theory</td><td class="n">84</td><td>A</td></tr>
-            <tr><td>Mobile Communications</td><td class="n">89</td><td>A</td></tr>
-            <tr><td>Power Electronics</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>Electromagnetic Theory</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>VLSI Design</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>Electronics Circuits</td><td class="n">80</td><td>A</td></tr>
-            <tr><td>Probability and Stochastic Processes</td><td class="n">73</td><td>B</td></tr>
-            <tr><td>Digital Signal Processing</td><td class="n">71</td><td>B</td></tr>
+            <tr><td>Digital System</td><td class="n">87</td><td class="bar"><i style="width:87%"></i></td><td>A</td></tr>
+            <tr><td>Logic Design and Switching Theory</td><td class="n">86</td><td class="bar"><i style="width:86%"></i></td><td>A</td></tr>
+            <tr><td>Advanced Programming Languages</td><td class="n">86</td><td class="bar"><i style="width:86%"></i></td><td>A</td></tr>
+            <tr><td>Linear Control Systems</td><td class="n">85</td><td class="bar"><i style="width:85%"></i></td><td>A</td></tr>
+            <tr><td>Microprocessor Theory and Application</td><td class="n">84</td><td class="bar"><i style="width:84%"></i></td><td>A</td></tr>
+            <tr><td>Linear Transforms and Network Theory</td><td class="n">84</td><td class="bar"><i style="width:84%"></i></td><td>A</td></tr>
+            <tr><td>Mobile Communications</td><td class="n">89</td><td class="bar"><i style="width:89%"></i></td><td>A</td></tr>
+            <tr><td>Power Electronics</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>Electromagnetic Theory</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>VLSI Design</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>Electronics Circuits</td><td class="n">80</td><td class="bar"><i style="width:80%"></i></td><td>A</td></tr>
+            <tr><td>Probability and Stochastic Processes</td><td class="n">73</td><td class="bar"><i style="width:73%"></i></td><td>B</td></tr>
+            <tr><td>Digital Signal Processing</td><td class="n">71</td><td class="bar"><i style="width:71%"></i></td><td>B</td></tr>
           </tbody>
         </table>
       </div>
@@ -334,6 +389,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <p class="org">Punjab Board of Technical Education, Lahore · Rawalpindi Swedish Institute of Technology</p>
         <p class="body ink">A three-year programme passed with 2815 of 3350 marks and Grade A-1 (first year 886 of 1000, second year 1026 of 1300). Third-year subjects included communication systems and TV circuits and systems, each with practical and sessional components. During the diploma I placed third in the institute's annual merit ceremony (2009) and earned a merit certificate for microcontroller programming in assembly language (2009).</p>
         <p class="body">Before the diploma I completed a one-year electronics trade certificate (2003–04) through the Azad Jammu and Kashmir government, with 75% in theory and 80% in practical work.</p>
+<div class="ev-host" data-evs="diploma dae_card electronics"></div>
       </div>
     </div>
   </div></section>
@@ -345,9 +401,27 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <div class="view" id="v-experience" hidden>
   <div class="wrap ph">
     <p class="eyebrow">Page 2 of 4 · Experience</p>
-    <h1>Twelve years across teaching, industry and AI development.</h1>
+    <h1>Thirteen years across teaching, industry and AI development.</h1>
     <p class="intro">I have taught electronics labs, designed industrial control products, and since 2019 built Python, AI and embedded systems for clients. Today I combine that practical work with PhD research in computer vision.</p>
   </div>
+
+  <section class="blk"><div class="wrap row">
+    <h2>At a glance</h2>
+    <div class="stack">
+      <div class="kv">
+        <div><b>13</b><span>years working since Oct 2013</span></div>
+        <div><b>6</b><span>employers and institutions</span></div>
+        <div><b>3</b><span>universities and institutes where I taught</span></div>
+        <div><b>56+</b><span>projects delivered, six featured below</span></div>
+      </div>
+      <div class="chart">
+        <h4>Career and study timeline, 2009 to 2026</h4>
+        <p class="meta">Each bar is drawn to scale by start and end date.</p>
+        <div class="scroll"><div id="gantt"></div></div>
+        <div class="legend"><span><i class="g-work"></i>Full-time and contract work</span><span><i class="g-rem"></i>Remote work</span><span><i class="g-edu"></i>Study</span></div>
+      </div>
+    </div>
+  </div></section>
 
   <section class="blk"><div class="wrap row">
     <h2>Work history</h2>
@@ -414,6 +488,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <li>Advised student projects on person identification by voice recognition (NLP) and on voice and data transmission using LiFi.</li>
             <li>Served on committees for object-based education, the Pakistan Engineering Council, examinations and the Board of Studies.</li>
           </ul>
+<div class="ev-host" data-evs="exp_upr"></div>
         </div>
       </article>
 
@@ -427,10 +502,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </article>
 
       <article class="entry">
-        <div class="when">Mar 2015 – May 2019<br>Rawalpindi, Pakistan</div>
+        <div class="when">2015 – 2017 full-time<br>2017 – May 2019 remote<br>Rawalpindi, Pakistan</div>
         <div>
           <h3>Product design engineer</h3>
-          <p class="org">Australasia Technologies</p>
+          <p class="org">Australasia Technologies · two years full-time on site, then two years remote</p>
           <ul class="l">
             <li>Designed and developed new products to customer specifications, including a programmable automation controller.</li>
             <li>Developed GUIs for touchscreen panels and mobile apps.</li>
@@ -454,6 +529,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <li>Calculated the department's total electric load to plan a solar panel installation.</li>
             <li>Served on the examination committee.</li>
           </ul>
+<div class="ev-host" data-evs="exp_must"></div>
         </div>
       </article>
     </div>
@@ -591,6 +667,26 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   </div></section>
 
   <section class="blk"><div class="wrap row">
+    <h2>Skills in practice</h2>
+    <div class="stack sm">
+      <p class="body" style="margin-top:0">Which skill areas each featured project used, taken from its tools and responsibilities.</p>
+      <div class="tw">
+        <table class="mx">
+          <thead><tr><th>Project</th><th>Python</th><th>Computer vision</th><th>Deep learning</th><th>Web and APIs</th><th>Embedded and IoT</th><th>Data and charts</th><th>Desktop GUI</th></tr></thead>
+          <tbody>
+            <tr><td>PCB defect analysis</td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td></tr>
+            <tr><td>GAN and YOLO benchmarking</td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td></tr>
+            <tr><td>Chicken farm IoT</td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td></tr>
+            <tr><td>Retail analytics</td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td></tr>
+            <tr><td>E-commerce website</td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td></tr>
+            <tr><td>Three-phase AC controller</td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
     <h2>Professional skills</h2>
     <div class="grid2">
       <div class="card"><h3>Research</h3><p class="body">Literature reviews, experiment design and academic writing in LaTeX. Two review articles published in Q1 journals and a Best Paper Award.</p></div>
@@ -618,15 +714,25 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <div class="wrap ph">
     <p class="eyebrow">Page 4 of 4 · Certification</p>
     <h1>Awards, courses and training, documented.</h1>
-    <p class="intro">Every item on this page is backed by a certificate or letter. They are grouped by type, newest first, so the research awards and recent AI training come before the earlier technical and academic records.</p>
+    <p class="intro">Most items on this page have the scanned certificate or letter beside them. Click a thumbnail to read it, and open the original PDF where one exists. Items are grouped by type, newest first.</p>
   </div>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Document library</h2>
+    <div class="kv">
+      <div><b id="n-docs">0</b><span>scanned certificates, letters and transcripts</span></div>
+      <div><b id="n-pdfs">0</b><span>original PDFs you can open</span></div>
+      <div><b>2</b><span>first-place and best-paper awards</span></div>
+      <div><b>22</b><span>years of records, 2004 to 2026</span></div>
+    </div>
+  </div></section>
 
   <section class="blk"><div class="wrap row">
     <h2>Research awards and conferences</h2>
     <div>
-      <div class="cert"><span class="y">11–13 Dec 2026</span><div><strong>Oral presentation, CEII 2026</strong><small>9th Asia Conference on Cognitive Engineering and Intelligent Interaction, The Chinese University of Hong Kong, Shenzhen. Paper: BICOS GAN-based synthetic data augmentation for broiler behavior detection under extreme data scarcity (ID 278).</small></div></div>
-      <div class="cert"><span class="y">2–3 Sep 2025</span><div><strong><span class="tag award">Best Paper Award</span> RoViSP 2025</strong><small>13th International Conference on Robotics, Vision, Signal Processing and Power Applications. Vision, Image and Signal Processing track, for "Enhancing chicken behavior recognition with SRGAN-based synthetic data augmentation", with M. S. M. Asaari and H. Ibrahim. Awarded by the conference chair.</small></div></div>
-      <div class="cert"><span class="y">18 Sep 2024</span><div><strong>Certificate of appreciation, 1NEEPC 2024</strong><small>Presented "GAN-based image augmentation techniques in animal farming: a review" at the 1st National Electrical and Electronic Postgraduate Colloquium, USM. I also served on the organising committee.</small></div></div>
+      <div class="cert"><span class="y">11–13 Dec 2026</span><div><strong>Oral presentation, CEII 2026</strong><small>9th Asia Conference on Cognitive Engineering and Intelligent Interaction, The Chinese University of Hong Kong, Shenzhen. Paper: BICOS GAN-based synthetic data augmentation for broiler behavior detection under extreme data scarcity (ID 278).</small><div class="ev-host" data-evs="ceii"></div></div></div>
+      <div class="cert"><span class="y">2–3 Sep 2025</span><div><strong><span class="tag award">Best Paper Award</span> RoViSP 2025</strong><small>13th International Conference on Robotics, Vision, Signal Processing and Power Applications. Vision, Image and Signal Processing track, for "Enhancing chicken behavior recognition with SRGAN-based synthetic data augmentation", with M. S. M. Asaari and H. Ibrahim. Awarded by the conference chair.</small><div class="ev-host" data-evs="rovisp_award rovisp_paper"></div></div></div>
+      <div class="cert"><span class="y">18 Sep 2024</span><div><strong>Certificate of appreciation, 1NEEPC 2024</strong><small>Presented "GAN-based image augmentation techniques in animal farming: a review" at the 1st National Electrical and Electronic Postgraduate Colloquium, USM. I also served on the organising committee.</small><div class="ev-host" data-evs="neepc"></div></div></div>
       <div class="cert"><span class="y">8–10 Dec 2024</span><div><strong>Participant, Malaysia Inventor and Innovator Convention (MyIIC) 2024</strong><small>Universiti Sains Malaysia.</small></div></div>
     </div>
   </div></section>
@@ -634,35 +740,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <section class="blk"><div class="wrap row">
     <h2>Courses and workshops</h2>
     <div>
-      <div class="cert"><span class="y">3, 5, 6 Dec 2024</span><div><strong>AI Robotics Workshop</strong><small>Certificate of completion, Universiti Sains Malaysia.</small></div></div>
-      <div class="cert"><span class="y">14 Aug 2024</span><div><strong>How to write a systematic literature review</strong><small>Technical workshop, School of Electrical and Electronic Engineering, USM.</small></div></div>
-      <div class="cert"><span class="y">7 Aug 2024</span><div><strong>Stochastic modelling and Markov chains in AI and machine learning</strong><small>Seminar, SERC, Universiti Sains Malaysia.</small></div></div>
+      <div class="cert"><span class="y">3, 5, 6 Dec 2024</span><div><strong>AI Robotics Workshop</strong><small>Certificate of completion, Universiti Sains Malaysia.</small><div class="ev-host" data-evs="robotics"></div></div></div>
+      <div class="cert"><span class="y">14 Aug 2024</span><div><strong>How to write a systematic literature review</strong><small>Technical workshop, School of Electrical and Electronic Engineering, USM.</small><div class="ev-host" data-evs="slr"></div></div></div>
+      <div class="cert"><span class="y">7 Aug 2024</span><div><strong>Stochastic modelling and Markov chains in AI and machine learning</strong><small>Seminar, SERC, Universiti Sains Malaysia.</small><div class="ev-host" data-evs="stochastic"></div></div></div>
       <div class="cert"><span class="y">&nbsp;</span><div><strong>Generative AI: core concepts, techniques and applications</strong><small>Intel Digital Readiness Programme with the Ministry of Digital, Malaysia.</small></div></div>
       <div class="cert"><span class="y">&nbsp;</span><div><strong>Journey into Artificial Intelligence</strong><small>Vitrox Academy and V-One.</small></div></div>
-      <div class="cert"><span class="y">Sep 2023</span><div><strong>HTML, CSS and JavaScript for web developers</strong><small>The Digital Adda, certificate DA/WEB/23/11708.</small></div></div>
-      <div class="cert"><span class="y">Apr–Jun 2023</span><div><strong>Code in Place, Python programming</strong><small>Stanford University. Covers the first half of CS106A: control flow, console programs, graphics and animation, lists and dictionaries. Verifiable online.</small></div></div>
-      <div class="cert"><span class="y">5 May 2021</span><div><strong>The Complete Mathematics for Software Developers</strong><small>Udemy, 6.5 hours of online study.</small></div></div>
+      <div class="cert"><span class="y">Sep 2023</span><div><strong>HTML, CSS and JavaScript for web developers</strong><small>The Digital Adda, certificate DA/WEB/23/11708.</small><div class="ev-host" data-evs="webdev"></div></div></div>
+      <div class="cert"><span class="y">Apr–Jun 2023</span><div><strong>Code in Place, Python programming</strong><small>Stanford University. Covers the first half of CS106A: control flow, console programs, graphics and animation, lists and dictionaries. Verifiable online.</small><div class="ev-host" data-evs="stanford"></div></div></div>
+      <div class="cert"><span class="y">5 May 2021</span><div><strong>The Complete Mathematics for Software Developers</strong><small>Udemy, 6.5 hours of online study.</small><div class="ev-host" data-evs="udemy"></div></div></div>
     </div>
   </div></section>
 
   <section class="blk"><div class="wrap row">
     <h2>Industry training and internships</h2>
     <div>
-      <div class="cert"><span class="y">17 Sep – 12 Oct 2012</span><div><strong>Four-week practical training, WAPDA Hydel Training Centre, Mangla</strong><small>Hydro power station operation: dams, hydraulic turbines and generators, power and auto transformers, the 132/220 kV switchyard, earthing, protection relays, governors and excitation, DC batteries and fire protection.</small></div></div>
-      <div class="cert"><span class="y">11 Aug – 26 Sep 2011</span><div><strong>Six-week internship, Pakistan Telecommunication Company Ltd, Islamabad</strong><small>Under the Regional General Manager (TR). The company described me as extremely dedicated with a flair for creativity, and noted that I completed the project report with dedication.</small></div></div>
+      <div class="cert"><span class="y">17 Sep – 12 Oct 2012</span><div><strong>Four-week practical training, WAPDA Hydel Training Centre, Mangla</strong><small>Hydro power station operation: dams, hydraulic turbines and generators, power and auto transformers, the 132/220 kV switchyard, earthing, protection relays, governors and excitation, DC batteries and fire protection.</small><div class="ev-host" data-evs="wapda"></div></div></div>
+      <div class="cert"><span class="y">11 Aug – 26 Sep 2011</span><div><strong>Six-week internship, Pakistan Telecommunication Company Ltd, Islamabad</strong><small>Under the Regional General Manager (TR). The company described me as extremely dedicated with a flair for creativity, and noted that I completed the project report with dedication.</small><div class="ev-host" data-evs="ptcl"></div></div></div>
     </div>
   </div></section>
 
   <section class="blk"><div class="wrap row">
     <h2>University and competition awards</h2>
     <div>
-      <div class="cert"><span class="y">2014</span><div><strong>Certificate of excellence for best management</strong><small>MUST, signed by the Director ORIC and Manager Research and Development, for outstanding contribution, dedication and sincerity.</small></div></div>
-      <div class="cert"><span class="y">23 Feb 2014</span><div><strong>Punjab International IT, Science and Technology Expo and Competitions</strong><small>Certificate of participation from the National ICT R&amp;D Fund, Ministry of Information Technology, Government of Pakistan.</small></div></div>
-      <div class="cert"><span class="y">14 Apr 2013</span><div><strong><span class="tag award">1st position</span> Proto-Tech competition, TechFest '13</strong><small>Ghulam Ishaq Khan Institute (GIKI), organised by SMEP. Also a certificate of participation in TechFest '13, the National Engineering Symposium for Industry and Society.</small></div></div>
-      <div class="cert"><span class="y">27 Apr 2013</span><div><strong>Illusion of Words seminar</strong><small>Presentation skills, dialogue and communication, MUST with Memar-e-Millat.</small></div></div>
-      <div class="cert"><span class="y">16–17 Feb 2013</span><div><strong>Strategic Time Management workshop</strong><small>Mirpur University of Science and Technology, by the Al Amanah Foundation.</small></div></div>
-      <div class="cert"><span class="y">1–3 Nov 2011</span><div><strong>IETEC '11, UET Lahore</strong><small>Participant in two events (including a design event), certified by the IET UET Chapter.</small></div></div>
-      <div class="cert"><span class="y">26–29 Nov 2010</span><div><strong>All Pakistan Electrical Engineering Conference</strong><small>Certificate of participation from IET Pakistan.</small></div></div>
+      <div class="cert"><span class="y">2014</span><div><strong>Certificate of excellence for best management</strong><small>MUST, signed by the Director ORIC and Manager Research and Development, for outstanding contribution, dedication and sincerity.</small><div class="ev-host" data-evs="must_excel"></div></div></div>
+      <div class="cert"><span class="y">23 Feb 2014</span><div><strong>Punjab International IT, Science and Technology Expo and Competitions</strong><small>Certificate of participation from the National ICT R&amp;D Fund, Ministry of Information Technology, Government of Pakistan.</small><div class="ev-host" data-evs="ictrd"></div></div></div>
+      <div class="cert"><span class="y">14 Apr 2013</span><div><strong><span class="tag award">1st position</span> Proto-Tech competition, TechFest '13</strong><small>Ghulam Ishaq Khan Institute (GIKI), organised by SMEP. Also a certificate of participation in TechFest '13, the National Engineering Symposium for Industry and Society.</small><div class="ev-host" data-evs="protech techfest"></div></div></div>
+      <div class="cert"><span class="y">27 Apr 2013</span><div><strong>Illusion of Words seminar</strong><small>Presentation skills, dialogue and communication, MUST with Memar-e-Millat.</small><div class="ev-host" data-evs="illusion"></div></div></div>
+      <div class="cert"><span class="y">16–17 Feb 2013</span><div><strong>Strategic Time Management workshop</strong><small>Mirpur University of Science and Technology, by the Al Amanah Foundation.</small><div class="ev-host" data-evs="timemgmt"></div></div></div>
+      <div class="cert"><span class="y">1–3 Nov 2011</span><div><strong>IETEC '11, UET Lahore</strong><small>Participant in two events (including a design event), certified by the IET UET Chapter.</small><div class="ev-host" data-evs="itec1 itec2"></div></div></div>
+      <div class="cert"><span class="y">26–29 Nov 2010</span><div><strong>All Pakistan Electrical Engineering Conference</strong><small>Certificate of participation from IET Pakistan.</small><div class="ev-host" data-evs="iet_giki"></div></div></div>
       <div class="cert"><span class="y">2009–2013</span><div><strong>AJ&amp;K Merit Scholarship</strong><small>Awarded to study electrical engineering at MUST.</small></div></div>
       <div class="cert"><span class="y">2012</span><div><strong>ICT R&amp;D funding for the final year project</strong><small>"Integration of renewable energy sources for hybrid train operation."</small></div></div>
     </div>
@@ -671,11 +777,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <section class="blk"><div class="wrap row">
     <h2>Early training and school awards</h2>
     <div>
-      <div class="cert"><span class="y">16 May 2009</span><div><strong>Third position, annual ceremony 2009</strong><small>Swedish Institute of Technology, Rawalpindi (session 2008–09).</small></div></div>
-      <div class="cert"><span class="y">14 Feb 2009</span><div><strong>Certificate of merit: microcontroller programming in assembly language</strong><small>Swedish Institute of Technology, Rawalpindi.</small></div></div>
+      <div class="cert"><span class="y">16 May 2009</span><div><strong>Third position, annual ceremony 2009</strong><small>Swedish Institute of Technology, Rawalpindi (session 2008–09).</small><div class="ev-host" data-evs="third2009"></div></div></div>
+      <div class="cert"><span class="y">14 Feb 2009</span><div><strong>Certificate of merit: microcontroller programming in assembly language</strong><small>Swedish Institute of Technology, Rawalpindi.</small><div class="ev-host" data-evs="microctl"></div></div></div>
       <div class="cert"><span class="y">16 May 2007</span><div><strong>100% attendance certificates</strong><small>Swedish Institute of Technology, Rawalpindi.</small></div></div>
-      <div class="cert"><span class="y">2005</span><div><strong>Carpenter training course</strong><small>National Training Board competency-based certificate, 22 Nov – 23 Dec 2005.</small></div></div>
-      <div class="cert"><span class="y">2003–2004</span><div><strong>One-year electronics trade certificate</strong><small>Government of Azad Jammu and Kashmir, National Occupational Skill Standard Grade III: 75% theory, 80% practical.</small></div></div>
+      <div class="cert"><span class="y">2005</span><div><strong>Carpenter training course</strong><small>National Training Board competency-based certificate, 22 Nov – 23 Dec 2005.</small><div class="ev-host" data-evs="carpenter"></div></div></div>
+      <div class="cert"><span class="y">2003–2004</span><div><strong>One-year electronics trade certificate</strong><small>Government of Azad Jammu and Kashmir, National Occupational Skill Standard Grade III: 75% theory, 80% practical.</small><div class="ev-host" data-evs="electronics"></div></div></div>
     </div>
   </div></section>
 
@@ -689,6 +795,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <span><a href="mailto:zrmughal214@gmail.com" class="mail" id="addr">zrmughal214@gmail.com</a><button class="copy" id="copy" type="button">Copy email</button></span>
   </div>
 </footer>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="panel">
+    <header>
+      <h5 id="lb-title"></h5>
+      <div class="acts"><a id="lb-pdf" href="#" target="_blank" rel="noopener">Open original PDF</a><button type="button" id="lb-close">Close</button></div>
+    </header>
+    <div class="imgbox"><img id="lb-img" alt=""></div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -708,6 +824,119 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   }
   window.addEventListener('hashchange', show);
   show();
+
+  var EV = {
+    degree_msc:["MSc Electrical Engineering degree, MUST",1], degree_bsc:["BSc Electrical Engineering degree, MUST",0],
+    diploma:["Diploma of Associate Engineer, Punjab Board",0], dae_card:["Diploma result card, third year",0],
+    tr_msc:["MSc detailed marks certificate",1], tr_bsc:["BSc detailed marks certificate",1],
+    scholar:["Google Scholar profile, 16 Dec 2026",1], exp_must:["Experience letter, MUST Electrical Technology",1],
+    exp_upr:["Experience letter, University of the Poonch",1], ceii:["CEII 2026 oral presentation certificate",1],
+    rovisp_award:["RoViSP 2025 Best Paper Award",1], rovisp_paper:["RoViSP 2025 author certificate",1],
+    neepc:["1NEEPC 2024 certificate of appreciation",0], robotics:["AI Robotics Workshop, USM",0],
+    slr:["Systematic literature review workshop, USM",0], stochastic:["Stochastic modelling seminar, USM",0],
+    stanford:["Stanford Code in Place certificate",1], webdev:["HTML, CSS and JavaScript certificate",1],
+    udemy:["Udemy mathematics for software developers",0], ictrd:["Punjab International IT Expo 2014",0],
+    must_excel:["MUST best management certificate",0], protech:["Proto-Tech 1st position, GIKI",0],
+    techfest:["TechFest '13 participation, GIKI",0], iet_giki:["All Pakistan Electrical Engineering Conference 2010",0],
+    itec1:["IETEC '11 certificate, UET Lahore",0], itec2:["IETEC '11 second certificate, UET Lahore",0],
+    ptcl:["PTCL internship letter, 2011",0], wapda:["WAPDA Hydel Training Centre Mangla",1],
+    timemgmt:["Strategic Time Management workshop",1], illusion:["Illusion of Words seminar",1],
+    third2009:["Third position, Swedish Institute of Technology",0], microctl:["Microcontroller programming merit certificate",1],
+    electronics:["One-year electronics trade certificate",1], carpenter:["Carpenter training certificate",0]
+  };
+  var nDocs = 0, nPdf = 0, k;
+  for (k in EV) { nDocs++; if (EV[k][1]) nPdf++; }
+  document.getElementById('n-docs').textContent = nDocs;
+  document.getElementById('n-pdfs').textContent = nPdf;
+
+  // Certificates thumbnails
+  var hosts = document.querySelectorAll('.ev-host');
+  Array.prototype.forEach.call(hosts, function (h) {
+    var ids = h.getAttribute('data-evs').split(' ');
+    h.className = 'evrow';
+    var lab = document.createElement('span'); lab.className = 'meta'; lab.textContent = 'Certificates'; h.appendChild(lab);
+    ids.forEach(function (id) {
+      if (!EV[id]) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'thumb'; b.setAttribute('data-id', id);
+      b.setAttribute('aria-label', 'View ' + EV[id][0]); b.title = EV[id][0];
+      var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'ev/t_' + id + '.jpg'; b.appendChild(im);
+      if (EV[id][1]) { var t = document.createElement('span'); t.className = 'pdf'; t.textContent = 'PDF'; b.appendChild(t); }
+      h.appendChild(b);
+    });
+  });
+
+  // Viewer
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbT = document.getElementById('lb-title'), lbPdf = document.getElementById('lb-pdf'), lbClose = document.getElementById('lb-close'), lastFocus = null;
+  function openLb(id) {
+    lastFocus = document.activeElement;
+    lbT.textContent = EV[id][0]; lbImg.src = 'ev/' + id + '.jpg'; lbImg.alt = EV[id][0];
+    if (EV[id][1]) { lbPdf.hidden = false; lbPdf.href = 'pdf/' + id + '.pdf'; } else { lbPdf.hidden = true; }
+    lb.hidden = false; lbClose.focus();
+  }
+  function closeLb() { lb.hidden = true; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.thumb') : null;
+    if (t) { openLb(t.getAttribute('data-id')); return; }
+    if (e.target === lb) closeLb();
+  });
+  lbClose.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  // Charts
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, txt) { var x = document.createElementNS(NS, n); for (var k in a) x.setAttribute(k, a[k]); if (txt != null) x.textContent = txt; return x; }
+  function lineChart(host) {
+    var L = host.getAttribute('data-labels').split(','), V = host.getAttribute('data-values').split(',').map(Number);
+    var mn = +host.getAttribute('data-min'), mx = +host.getAttribute('data-max');
+    var W = 520, H = 190, l = 36, r = 24, t = 26, b = 34, iw = W - l - r, ih = H - t - b;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Line chart of cumulative GPA by semester' });
+    [mn, (mn + mx) / 2, mx].forEach(function (g) {
+      var y = t + ih - (g - mn) / (mx - mn) * ih;
+      svg.appendChild(el('line', { x1: l, x2: W - r, y1: y, y2: y, 'class': 'grid' }));
+      svg.appendChild(el('text', { x: l - 6, y: y + 4, 'text-anchor': 'end' }, g.toFixed(1)));
+    });
+    var pts = V.map(function (v, i) { return [l + (V.length === 1 ? iw / 2 : i * iw / (V.length - 1)), t + ih - (v - mn) / (mx - mn) * ih]; });
+    svg.appendChild(el('polyline', { points: pts.map(function (p) { return p.join(','); }).join(' '), 'class': 'ln' }));
+    pts.forEach(function (p, i) {
+      svg.appendChild(el('circle', { cx: p[0], cy: p[1], r: 5, 'class': 'pt' + (i === pts.length - 1 ? ' last' : '') }));
+      svg.appendChild(el('text', { x: p[0], y: p[1] - 11, 'text-anchor': 'middle', 'class': 'v' }, V[i].toFixed(2)));
+      svg.appendChild(el('text', { x: p[0], y: H - 12, 'text-anchor': 'middle' }, L[i]));
+    });
+    host.appendChild(svg);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.lc'), lineChart);
+
+  (function gantt() {
+    var host = document.getElementById('gantt'); if (!host) return;
+    var rows = [
+      ['BSc, MUST', 2009.72, 2013.83, 'edu'],
+      ['Junior lecturer, MUST', 2013.83, 2015.2, 'work'],
+      ['MSc, MUST (session 2014-17)', 2014.25, 2017.0, 'edu'],
+      ['Product design engineer, full-time', 2015.2, 2017.2, 'work'],
+      ['Lecturer, PSIT (start date only)', 2016.64, 2016.9, 'work'],
+      ['Product design engineer, remote', 2017.2, 2019.4, 'rem'],
+      ['Lab engineer, Univ. of the Poonch', 2017.36, 2019.57, 'work'],
+      ['Freelance Python and AI developer', 2019.58, 2026.96, 'work'],
+      ['PhD, Universiti Sains Malaysia', 2024.33, 2026.96, 'edu']
+    ];
+    var W = 860, lx = 262, rx = 24, y0 = 2009, y1 = 2027, rh = 30, top = 8, H = top + rows.length * rh + 28;
+    var sx = function (y) { return lx + (y - y0) / (y1 - y0) * (W - lx - rx); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Timeline of work and study from 2009 to 2026' });
+    for (var y = y0; y <= y1; y += 2) {
+      svg.appendChild(el('line', { x1: sx(y), x2: sx(y), y1: top, y2: top + rows.length * rh, 'class': 'grid' }));
+      svg.appendChild(el('text', { x: sx(y), y: H - 8, 'text-anchor': 'middle' }, y));
+    }
+    rows.forEach(function (r, i) {
+      var y = top + i * rh;
+      svg.appendChild(el('text', { x: lx - 10, y: y + rh / 2 + 4, 'text-anchor': 'end', 'class': 'v' }, r[0]));
+      var w = Math.max(sx(r[2]) - sx(r[1]), 5);
+      svg.appendChild(el('rect', { x: sx(r[1]), y: y + 6, width: w, height: rh - 12, rx: 3, 'class': 'g-' + r[3] }));
+    });
+    svg.appendChild(el('circle', { cx: sx(2021.9), cy: top + 2 * rh + rh / 2, r: 5, 'class': 'pt last' }));
+    svg.appendChild(el('text', { x: sx(2021.9) + 10, y: top + 2 * rh + rh / 2 + 4 }, 'Degree conferred Nov 2021'));
+    host.appendChild(svg);
+  })();
+
 
   var btn = document.getElementById('copy');
   var addr = document.getElementById('addr');
