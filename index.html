@@ -1,23 +1,15 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Zahid Ur Rahman</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Professional portfolio of Zahid Ur Rahman, a PhD researcher in computer vision and GAN-based data augmentation at Universiti Sains Malaysia, also an electrical engineer and Python, AI and embedded developer. Sections cover publications, a best paper award, freelance projects, work history, skills, education and certificates. Light and dark themes, single scrolling page, résumé-style layout.">
+<meta name="claude:search" content="Four-page professional portfolio of Zahid Ur Rahman, a PhD researcher in computer vision and GAN data augmentation at Universiti Sains Malaysia and electrical engineer. Pages cover education with transcripts and publications, experience with projects, skills, and certifications with awards. Switch pages with the tabs. Light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: résumé-style rows. A narrow label column on the left, content on the right; stacks on phones. */
+/* Layout: a persistent profile strip and four tabs; each tab is a full page of résumé-style rows (label column left, detail right). */
 :root {
-  --bg: #F2F4F7;
-  --surface: #FFFFFF;
-  --ink: #0E1A2B;
-  --muted: #566379;
-  --line: #D9DEE6;
-  --accent: #1F4FD8;
-  --accent-ink: #FFFFFF;
-  --soft: #E7EDFC;
-  --award: #8A4B08;
-  --award-bg: #FCEFD9;
+  --bg: #F2F4F7; --surface: #FFFFFF; --ink: #0E1A2B; --muted: #566379; --line: #D9DEE6;
+  --accent: #1F4FD8; --accent-ink: #FFFFFF; --soft: #E7EDFC; --award: #8A4B08; --award-bg: #FCEFD9;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -34,493 +26,700 @@
   --accent: #86A7FF; --accent-ink: #0B1220; --soft: #1A2744; --award: #F5B861; --award-bg: #2A2010;
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body {
-  background: var(--bg); color: var(--ink);
-  font: 400 16px/1.6 var(--font-body);
-  padding-block: 0;
-  -webkit-font-smoothing: antialiased;
-}
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html { scroll-behavior: auto; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+p { margin: 0; }
 .wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-/* Top bar */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-.mark { font: 700 18px/1 var(--font-display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-.nav::-webkit-scrollbar { display: none; }
-.nav a { font: 500 13px/1 var(--font-mono); color: var(--muted); text-decoration: none; white-space: nowrap; padding: 6px 0; }
-.nav a:hover { color: var(--accent); }
+/* Profile strip + tabs */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.id { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding-top: 16px; }
+.name { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.role { font-size: 14px; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 10px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { font: 500 13px/1 var(--font-mono); color: var(--muted); text-decoration: none; white-space: nowrap; padding: 12px 14px; border-bottom: 2px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
 
-/* Hero */
-.hero { padding-block: 56px 48px; }
-.eyebrow { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
-h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.04 var(--font-display); letter-spacing: -0.025em; margin: 0 0 24px; max-width: 18ch; text-wrap: balance; }
-.lede { font-size: clamp(17px, 2.2vw, 20px); line-height: 1.55; max-width: 62ch; margin: 0 0 12px; }
-.lede + .lede { color: var(--muted); font-size: 16px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+/* Page header */
+.ph { padding-block: 44px 8px; }
+.eyebrow { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+h1 { font: 700 clamp(30px, 5vw, 48px)/1.08 var(--font-display); letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; max-width: 22ch; }
+.intro { max-width: 66ch; font-size: 17px; color: var(--ink); }
+.pnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 32px 56px; border-top: 1px solid var(--line); margin-top: 24px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1 var(--font-body); padding: 12px 18px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--accent); }
-.btn:hover { filter: brightness(1.08); }
-.mail { font: 400 14px/1 var(--font-mono); color: var(--muted); user-select: all; overflow-wrap: anywhere; }
 
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 44px; border: 1px solid var(--line); background: var(--surface); }
-.fact { padding: 18px 20px; border-right: 1px solid var(--line); }
-.fact:last-child { border-right: 0; }
-.fact b { display: block; font: 700 30px/1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.fact span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.4; }
-
-/* Sections */
-section { padding-block: 48px; border-top: 1px solid var(--line); }
-.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; }
+/* Rows */
+section.blk { padding-block: 40px; border-top: 1px solid var(--line); }
+.ph + section.blk { margin-top: 32px; }
+.row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px 40px; }
 h2 { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
 h3 { font: 700 20px/1.25 var(--font-display); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
-p { margin: 0; }
+h4 { font: 600 14px/1.4 var(--font-body); margin: 0 0 8px; }
 .stack { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.stack.sm { gap: 14px; }
 .meta { font: 400 13px/1.5 var(--font-mono); color: var(--muted); }
+.org { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.body { font-size: 15px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+.body.ink { color: var(--ink); }
 .tag { display: inline-block; font: 500 12px/1 var(--font-mono); padding: 5px 8px; border-radius: 4px; background: var(--soft); color: var(--accent); }
 .tag.award { background: var(--award-bg); color: var(--award); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+ul.l { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 5px; max-width: 74ch; }
+ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+ul.plain li { padding-left: 16px; position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--muted); }
+.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; }
+.entry .when { font: 400 13px/1.6 var(--font-mono); color: var(--muted); padding-top: 5px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 22px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card h3 { font-size: 17px; }
+.card .body { margin-top: 8px; }
+.card .tags { margin-top: 14px; }
+.kv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.kv div { padding: 14px 16px; border-right: 1px solid var(--line); }
+.kv div:last-child { border-right: 0; }
+.kv b { display: block; font: 700 24px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.kv span { font-size: 12.5px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
+
+/* Tables */
+.tw { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td:first-child { white-space: normal; min-width: 220px; }
+th { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Publications */
-.pub { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.pub { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .pub:last-child { border-bottom: 0; padding-bottom: 0; }
 .pub .authors { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .pub .venue { font-size: 14px; margin-top: 8px; }
-.pub .venue em { font-style: italic; }
 .cites { font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
-.cites .n { display: block; font: 700 26px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.cites .n { display: block; font: 700 26px/1.1 var(--font-display); color: var(--ink); }
 .cites svg { display: block; margin-top: 8px; width: 100%; height: 8px; }
-.cites .track { fill: var(--line); }
-.cites .fill { fill: var(--accent); }
-.sub { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.plain li { padding-left: 16px; position: relative; font-size: 15px; }
-.plain li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 1px; background: var(--muted); }
-
-/* Projects */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.card h3 { font-size: 17px; }
-.card p { font-size: 14.5px; color: var(--muted); }
-.card ul { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
-.card .tags { margin-top: auto; padding-top: 4px; }
-
-/* Timeline */
-.job { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; }
-.job .when { font: 400 13px/1.6 var(--font-mono); color: var(--muted); padding-top: 4px; }
-.job h3 { font-size: 18px; }
-.job .org { font-size: 15px; color: var(--muted); margin-top: 2px; }
-.job ul { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 4px; }
+.track { fill: var(--line); } .fill { fill: var(--accent); }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
-.skills h3 { font-size: 15px; margin-bottom: 10px; }
-
-/* Education */
-.edu { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; }
-.edu p { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+.skill { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.skill:last-child { border-bottom: 0; }
+.skill b { font-weight: 600; font-size: 15px; }
+.skill p { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
 /* Certificates */
-.certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-.cert { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.cert { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.cert:last-child { border-bottom: 0; }
 .cert .y { font: 400 13px/1.6 var(--font-mono); color: var(--muted); }
-.cert small { display: block; color: var(--muted); font-size: 13px; }
+.cert strong { font-weight: 600; font-size: 15px; }
+.cert small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 
-footer { border-top: 1px solid var(--line); padding-block: 40px 56px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-block: 28px 48px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+.mail { font: 400 14px/1.4 var(--font-mono); user-select: all; overflow-wrap: anywhere; color: var(--ink); }
+.copy { font: 500 13px/1 var(--font-body); background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-left: 8px; }
 
 @media (max-width: 860px) {
-  .row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   h2 { margin: 0; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact:nth-child(2) { border-right: 0; }
-  .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .grid, .skills, .certs { grid-template-columns: minmax(0, 1fr); }
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kv div:nth-child(2) { border-right: 0; }
+  .kv div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
-  .hero { padding-block: 36px 32px; }
-  section { padding-block: 36px; }
+  .ph { padding-block: 32px 4px; }
+  .entry, .skill, .cert { grid-template-columns: minmax(0, 1fr); }
+  .entry .when { padding-top: 0; }
   .pub { grid-template-columns: minmax(0, 1fr); }
-  .job, .edu { grid-template-columns: minmax(0, 1fr); }
-  .job .when { padding-top: 0; }
-  .fact { padding: 14px; }
-  .fact b { font-size: 26px; }
+  .name { font-size: 19px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 
-<header class="bar">
+<header class="top">
   <div class="wrap">
-    <a class="mark" href="#top">Zahid Ur Rahman</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#recognition">Recognition</a>
-      <a href="#contact">Contact</a>
+    <div class="id">
+      <span class="name">Zahid Ur Rahman</span>
+      <span class="role">PhD researcher in computer vision · Electrical engineer · Python and AI developer</span>
+    </div>
+    <nav class="tabs" aria-label="Portfolio pages">
+      <a href="#education" data-v="education">Education</a>
+      <a href="#experience" data-v="experience">Experience</a>
+      <a href="#skills" data-v="skills">Skills</a>
+      <a href="#certification" data-v="certification">Certification</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <p class="eyebrow">PhD researcher · Computer vision · Electrical engineer</p>
-    <h1>Computer vision that works when data is scarce.</h1>
-    <p class="lede">I am a PhD researcher in imaging and computer vision at Universiti Sains Malaysia. My work uses generative adversarial networks to create training data for animal-farming applications, such as recognising broiler chicken behaviour.</p>
-    <p class="lede">I trained as an electrical engineer and have spent over seven years building Python, AI and embedded systems for clients, from PCB defect detection to IoT farm monitoring.</p>
-    <div class="cta">
-      <a class="btn" href="#research">See my research</a>
-      <a class="btn ghost" href="#projects">See my projects</a>
-    </div>
-
-    <div class="facts" role="list">
-      <div class="fact" role="listitem"><b>113</b><span>citations on Google Scholar, as of Dec 2026</span></div>
-      <div class="fact" role="listitem"><b>4</b><span>indexed publications, three in Q1 journals</span></div>
-      <div class="fact" role="listitem"><b>1</b><span>Best Paper Award, RoViSP 2025</span></div>
-      <div class="fact" role="listitem"><b>3.82</b><span>MSc CGPA out of 4.00, Electrical Engineering</span></div>
-    </div>
+<main>
+<!-- ============================ EDUCATION ============================ -->
+<div class="view" id="v-education" hidden>
+  <div class="wrap ph">
+    <p class="eyebrow">Page 1 of 4 · Education</p>
+    <h1>From electronics diploma to a PhD in computer vision.</h1>
+    <p class="intro">My education runs from a three-year electronics diploma, through a BSc and an MSc in electrical engineering, to a PhD at Universiti Sains Malaysia. Each step moved closer to image processing and machine learning, and the PhD work has produced journal papers and conference awards.</p>
   </div>
 
-  <section id="research">
-    <div class="wrap row">
-      <h2>Research</h2>
-      <div class="stack">
-        <div>
-          <p class="sub">Journal articles</p>
-          <div class="stack">
-            <article class="pub">
-              <div>
-                <h3>Generative adversarial networks (GANs) for image augmentation in farming: a review</h3>
-                <p class="authors">Z. U. Rahman, M. S. M. Asaari, H. Ibrahim, I. S. Z. Abidin, M. K. Ishak</p>
-                <p class="venue"><em>IEEE Access</em> 12, 179912–179943 · 2024 · <span class="tag">Q1</span></p>
-              </div>
-              <div class="cites"><span class="n">91</span>citations
-                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="100" height="8"/></svg>
-              </div>
-            </article>
-            <article class="pub">
-              <div>
-                <h3>Advancing animal farming with deep learning: a systematic review</h3>
-                <p class="authors">Z. U. Rahman, M. S. M. Asaari, H. Ibrahim</p>
-                <p class="venue"><em>Computers and Electronics in Agriculture</em> 237, 110674 · 2025 · <span class="tag">Q1</span></p>
-              </div>
-              <div class="cites"><span class="n">20</span>citations
-                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="22" height="8"/></svg>
-              </div>
-            </article>
-            <article class="pub">
-              <div>
-                <h3>Unconstrained face recognition using infrared images</h3>
-                <p class="authors">A. R. Butt, Z. U. Rahman, A. U. Haq, B. Ahmed, S. Manzoor</p>
-                <p class="venue"><em>International Journal of Image and Graphics</em> 25(06), 2550056 · 2025 · <span class="tag">Q3</span></p>
-              </div>
-              <div class="cites"><span class="n">2</span>citations
-                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="2.2" height="8"/></svg>
-              </div>
-            </article>
-            <article class="pub">
-              <div>
-                <h3>One-class anomaly detection for finger vein presentation attack detection</h3>
-                <p class="authors">M. S. M. Asaari, B. A. Rosdi, A. T. H. Pin, Z. U. Rahman, M. F. Akbar</p>
-                <p class="venue"><em>Artificial Intelligence and Applications</em> · 2025 · <span class="tag">Q1</span></p>
-              </div>
-              <div class="cites"><span class="meta">Co-author</span></div>
-            </article>
-          </div>
-        </div>
+  <section class="blk"><div class="wrap row">
+    <h2>Summary</h2>
+    <div class="kv">
+      <div><b>PhD</b><span>Universiti Sains Malaysia, since May 2024</span></div>
+      <div><b>3.82</b><span>MSc CGPA out of 4.00</span></div>
+      <div><b>3.65</b><span>BSc CGPA out of 4.00</span></div>
+      <div><b>A-1</b><span>Diploma of Associate Engineer, 84% of marks</span></div>
+    </div>
+  </div></section>
 
+  <section class="blk"><div class="wrap row">
+    <h2>PhD</h2>
+    <div class="entry">
+      <div class="when">May 2024 – present<br>Penang, Malaysia</div>
+      <div>
+        <h3>PhD in Imaging and Computer Vision</h3>
+        <p class="org">Universiti Sains Malaysia (USM), School of Electrical and Electronic Engineering</p>
+        <p class="body ink">My research asks how to train accurate vision models when labelled images are hard to get. I use generative adversarial networks (GANs) to create synthetic training images and test whether they improve recognition, with animal farming as the application. Broiler chicken behaviour is my main case study.</p>
+        <ul class="l">
+          <li>Analysing deep and machine learning algorithms, particularly those used in generative AI.</li>
+          <li>Designing GAN-based data augmentation methods, including SRGAN-based synthetic images for behaviour recognition.</li>
+          <li>Built AI-driven robot control on ROS 1 and ROS 2.</li>
+          <li>Wrote two literature reviews, now cited 111 times between them, and presented at national and international conferences.</li>
+          <li>Joined USM events: committee member of the 1st National Electrical and Electronic Postgraduate Colloquium 2024, and participant in the Malaysia Inventor and Innovator Convention 2024.</li>
+        </ul>
+        <div class="tags" style="margin-top:14px"><span class="tag">GANs</span><span class="tag">Data augmentation</span><span class="tag">Behaviour recognition</span><span class="tag">ROS 2</span><span class="tag">PyTorch</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Research output</h2>
+    <div class="stack">
+      <article class="pub">
         <div>
-          <p class="sub">Conference presentations</p>
-          <ul class="plain">
-            <li><span class="tag award">Best Paper Award</span> <strong>Enhancing chicken behavior recognition with SRGAN-based synthetic data augmentation.</strong> RoViSP 2025, 13th International Conference on Robotics, Vision, Signal Processing and Power Applications, 2–3 September 2025. Vision, Image and Signal Processing track, with M. S. M. Asaari and H. Ibrahim.</li>
-            <li><strong>BICOS GAN-based synthetic data augmentation for broiler behavior detection under extreme data scarcity.</strong> Oral presentation, CEII 2026, 9th Asia Conference on Cognitive Engineering and Intelligent Interaction, The Chinese University of Hong Kong, Shenzhen, 11–13 December 2026.</li>
-            <li><strong>GAN-based image augmentation techniques in animal farming: a review.</strong> 1st National Electrical and Electronic Postgraduate Colloquium (1NEEPC 2024), Universiti Sains Malaysia, 18 September 2024. I also served on the organising committee.</li>
+          <h3>Generative adversarial networks (GANs) for image augmentation in farming: a review</h3>
+          <p class="authors">Z. U. Rahman, M. S. M. Asaari, H. Ibrahim, I. S. Z. Abidin, M. K. Ishak</p>
+          <p class="venue"><em>IEEE Access</em> 12, 179912–179943 · 2024 · <span class="tag">Q1</span></p>
+          <p class="body">A 32-page review of how GANs generate synthetic images for farming tasks, covering architectures, applications and open problems.</p>
+        </div>
+        <div class="cites"><span class="n">91</span>citations
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="100" height="8"/></svg></div>
+      </article>
+      <article class="pub">
+        <div>
+          <h3>Advancing animal farming with deep learning: a systematic review</h3>
+          <p class="authors">Z. U. Rahman, M. S. M. Asaari, H. Ibrahim</p>
+          <p class="venue"><em>Computers and Electronics in Agriculture</em> 237, 110674 · 2025 · <span class="tag">Q1</span></p>
+          <p class="body">A systematic review of deep learning methods applied to animal farming.</p>
+        </div>
+        <div class="cites"><span class="n">20</span>citations
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="22" height="8"/></svg></div>
+      </article>
+      <article class="pub">
+        <div>
+          <h3>Unconstrained face recognition using infrared images</h3>
+          <p class="authors">A. R. Butt, Z. U. Rahman, A. U. Haq, B. Ahmed, S. Manzoor</p>
+          <p class="venue"><em>International Journal of Image and Graphics</em> 25(06), 2550056 · 2025 · <span class="tag">Q3</span></p>
+          <p class="body">Published from my MSc thesis.</p>
+        </div>
+        <div class="cites"><span class="n">2</span>citations
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="2.2" height="8"/></svg></div>
+      </article>
+      <article class="pub">
+        <div>
+          <h3>One-class anomaly detection for finger vein presentation attack detection</h3>
+          <p class="authors">M. S. M. Asaari, B. A. Rosdi, A. T. H. Pin, Z. U. Rahman, M. F. Akbar</p>
+          <p class="venue"><em>Artificial Intelligence and Applications</em> · 2025 · <span class="tag">Q1</span></p>
+          <p class="body">Co-authored.</p>
+        </div>
+        <div class="cites"><span class="meta">Co-author</span></div>
+      </article>
+      <div>
+        <h4>Conference papers</h4>
+        <ul class="plain">
+          <li><span class="tag award">Best Paper Award</span> Enhancing chicken behavior recognition with SRGAN-based synthetic data augmentation. RoViSP 2025, Vision, Image and Signal Processing track, 2–3 September 2025.</li>
+          <li>BICOS GAN-based synthetic data augmentation for broiler behavior detection under extreme data scarcity. Oral presentation, CEII 2026, The Chinese University of Hong Kong, Shenzhen, 11–13 December 2026.</li>
+          <li>GAN-based image augmentation techniques in animal farming: a review. 1NEEPC 2024, Universiti Sains Malaysia, 18 September 2024.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Under review</h4>
+        <ul class="plain">
+          <li>GAN-based image augmentation techniques in animal farming: a review (Journal of Engineering and Technology).</li>
+          <li>Impact of data augmentation on behaviour recognition of broiler chickens.</li>
+        </ul>
+      </div>
+      <p class="meta">Google Scholar, captured 16 December 2026: 113 citations, h-index 2, i10-index 2. Quartiles as shown by Scholar's journal rankings.</p>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>MSc</h2>
+    <div class="stack">
+      <div class="entry">
+        <div class="when">Session 2014–17<br>Degree conferred 26 Nov 2021<br>Mirpur, AJK, Pakistan</div>
+        <div>
+          <h3>MSc Electrical Engineering · CGPA 3.82 / 4.00</h3>
+          <p class="org">Mirpur University of Science and Technology (MUST) · 895 of 1100 marks · 81.4%</p>
+          <p class="body ink"><strong>Thesis: unconstrained face recognition using infrared images (90%).</strong> Surveillance video contains many non-frontal faces, especially looking up or down, and most face recognition algorithms perform worse on them. I built a 3D face model from a high-resolution frontal 2D face, then synthesised virtual faces in different poses for training. Faces were cropped from the original and virtual images after pose variation. I then compared classical algorithms and deep learning algorithms on infrared images taken in unconstrained conditions.</p>
+          <p class="body">Supervisor: Engr. Asif Raza Butt. The work was later published in the International Journal of Image and Graphics.</p>
+        </div>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Course</th><th class="n">Marks</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td>Digital Image Processing</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>Semiconductor Device Physics</td><td class="n">72</td><td>B</td></tr>
+            <tr><td>Semiconductor Processing</td><td class="n">82</td><td>A</td></tr>
+            <tr><td>Linear Control System</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>Photonic Devices</td><td class="n">72</td><td>B</td></tr>
+            <tr><td>Advanced Microprocessor Based Systems</td><td class="n">70</td><td>B</td></tr>
+            <tr><td>Data and Computer Communication</td><td class="n">83</td><td>A</td></tr>
+            <tr><td>Solid State Electronics</td><td class="n">86</td><td>A</td></tr>
+            <tr><td>Thesis</td><td class="n">90</td><td>A</td></tr>
+            <tr><td>Reading and Conferences</td><td class="n">90</td><td>A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>BSc</h2>
+    <div class="stack">
+      <div class="entry">
+        <div class="when">2009 – 2013<br>Degree conferred 29 Oct 2013<br>Mirpur, AJK, Pakistan</div>
+        <div>
+          <h3>BSc Electrical Engineering · CGPA 3.65 / 4.00</h3>
+          <p class="org">Mirpur University of Science and Technology (MUST) · 3289 of 4250 marks · AJ&amp;K Merit Scholarship</p>
+          <p class="body ink"><strong>Final year project: integration of renewable energy sources for hybrid train operation.</strong> The aim was to fit micro- and nano-level distributed renewable sources on a train: nano-scale piezoelectric generators, micro-scale wind turbines and small solar panels. The generators were wired in series and parallel combinations to reach the required output, and all sources were integrated to power the train. Supervisor: Dr. Saeed Ahmed. The project received ICT R&amp;D funding in 2012.</p>
+          <p class="body">Semester GPAs ranged from 3.50 to 4.00, with a perfect 4.00 in the fourth semester.</p>
+        </div>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Selected courses</th><th class="n">Marks</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td>Digital System</td><td class="n">87</td><td>A</td></tr>
+            <tr><td>Logic Design and Switching Theory</td><td class="n">86</td><td>A</td></tr>
+            <tr><td>Advanced Programming Languages</td><td class="n">86</td><td>A</td></tr>
+            <tr><td>Linear Control Systems</td><td class="n">85</td><td>A</td></tr>
+            <tr><td>Microprocessor Theory and Application</td><td class="n">84</td><td>A</td></tr>
+            <tr><td>Linear Transforms and Network Theory</td><td class="n">84</td><td>A</td></tr>
+            <tr><td>Mobile Communications</td><td class="n">89</td><td>A</td></tr>
+            <tr><td>Power Electronics</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>Electromagnetic Theory</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>VLSI Design</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>Electronics Circuits</td><td class="n">80</td><td>A</td></tr>
+            <tr><td>Probability and Stochastic Processes</td><td class="n">73</td><td>B</td></tr>
+            <tr><td>Digital Signal Processing</td><td class="n">71</td><td>B</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Diploma</h2>
+    <div class="entry">
+      <div class="when">Awarded 26 Apr 2010<br>Rawalpindi, Pakistan</div>
+      <div>
+        <h3>Diploma of Associate Engineer, Electronics Technology</h3>
+        <p class="org">Punjab Board of Technical Education, Lahore · Rawalpindi Swedish Institute of Technology</p>
+        <p class="body ink">A three-year programme passed with 2815 of 3350 marks and Grade A-1 (first year 886 of 1000, second year 1026 of 1300). Third-year subjects included communication systems and TV circuits and systems, each with practical and sessional components. During the diploma I placed third in the institute's annual merit ceremony (2009) and earned a merit certificate for microcontroller programming in assembly language (2009).</p>
+        <p class="body">Before the diploma I completed a one-year electronics trade certificate (2003–04) through the Azad Jammu and Kashmir government, with 75% in theory and 80% in practical work.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap pnav"><span></span><a class="btn" href="#experience">Next: Experience →</a></div>
+</div>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<div class="view" id="v-experience" hidden>
+  <div class="wrap ph">
+    <p class="eyebrow">Page 2 of 4 · Experience</p>
+    <h1>Twelve years across teaching, industry and AI development.</h1>
+    <p class="intro">I have taught electronics labs, designed industrial control products, and since 2019 built Python, AI and embedded systems for clients. Today I combine that practical work with PhD research in computer vision.</p>
+  </div>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Work history</h2>
+    <div class="stack">
+      <article class="entry">
+        <div class="when">May 2024 – present<br>Penang, Malaysia</div>
+        <div>
+          <h3>PhD research scholar</h3>
+          <p class="org">Universiti Sains Malaysia</p>
+          <p class="body ink">Full-time doctoral research on imaging and computer vision, with GAN-based data augmentation for animal farming as the main theme.</p>
+          <ul class="l">
+            <li>Designed and tested GAN and SRGAN pipelines that create synthetic images for recognising broiler chicken behaviour when data is scarce.</li>
+            <li>Published two review articles, with 111 citations between them, and presented work at RoViSP 2025 (Best Paper Award), 1NEEPC 2024 and CEII 2026.</li>
+            <li>Developed ROS 1 and ROS 2 based AI control for robots, including vision-guided control.</li>
+            <li>Helped organise the 1st National Electrical and Electronic Postgraduate Colloquium.</li>
           </ul>
         </div>
+      </article>
 
+      <article class="entry">
+        <div class="when">Jul 2019 – present<br>Islamabad, Pakistan</div>
         <div>
-          <p class="sub">Under review</p>
-          <ul class="plain">
-            <li>GAN-based image augmentation techniques in animal farming: a review. <span class="meta">Journal of Engineering and Technology</span></li>
-            <li>Impact of data augmentation on behaviour recognition of broiler chickens.</li>
+          <h3>Python and AI software developer</h3>
+          <p class="org">Freelance, self-employed</p>
+          <p class="body ink">Independent developer for clients who need web applications, AI models, databases or embedded hardware, often in one project.</p>
+          <h4 style="margin-top:14px">Web and Python development (Django, Flask)</h4>
+          <ul class="l">
+            <li>Built front ends in HTML5, CSS3, JavaScript, Bootstrap, jQuery and React, and back ends with server-side scripting, authentication, security and RESTful APIs.</li>
+            <li>Integrated AI models into Django and Flask applications and connected user-facing elements to server-side logic.</li>
+            <li>Assessed and prioritised client feature requests, tested and debugged applications, and improved the performance of existing software.</li>
+            <li>Built desktop interfaces with tkinter and Qt, and mobile apps with Kivy.</li>
+            <li>Developed tools to monitor online traffic.</li>
+          </ul>
+          <h4 style="margin-top:16px">AI development</h4>
+          <ul class="l">
+            <li>Designed, built and integrated AI modules, including models built from scratch, in natural language processing, computer vision, deep learning and machine learning.</li>
+            <li>Built data ingestion and transformation infrastructure and automated the tooling that data science teams use.</li>
+            <li>Ran statistical analysis and tuned results so organisations could make better decisions, then explained those results to product managers and stakeholders.</li>
+          </ul>
+          <h4 style="margin-top:16px">Database design</h4>
+          <ul class="l">
+            <li>Installed and configured relational database systems, designed schemas, and managed users, roles and privileges.</li>
+            <li>Monitored database performance, fixed issues and tuned for scalability on large datasets.</li>
+            <li>Built Power BI and Tableau dashboards that show real-time measures to management.</li>
+          </ul>
+          <h4 style="margin-top:16px">Arduino, ARM, ESP and robotics</h4>
+          <ul class="l">
+            <li>Delivered hardware and software interfaces for Arduino, ARM, ESP32 and Raspberry Pi, over Wi-Fi, Bluetooth, infrared, RFID and NFC, and with SPI, I2C and Ethernet.</li>
+            <li>Covered the full cycle: requirements, programming, debugging, hardware bring-up, verification and deployment, from cost-optimised consumer devices to industrial products.</li>
+            <li>Built control automation and IoT systems, ROS 1 and ROS 2 robot control, and AI-based robot vision on Linux.</li>
           </ul>
         </div>
-        <p class="meta">Citation counts and quartiles are from my Google Scholar profile, captured 16 December 2026.</p>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section id="projects">
-    <div class="wrap row">
-      <h2>Selected projects</h2>
-      <div class="stack">
-        <div class="grid">
-          <article class="card">
-            <span class="meta">Feb 2025 – present</span>
-            <h3>Automated PCB defect analysis</h3>
-            <p>A desktop application that finds and classifies defects on printed circuit boards and writes a detailed report.</p>
-            <ul>
-              <li>Detects short circuits, open circuits and missing holes</li>
-              <li>OpenCV edge and contour analysis, plus a YOLO model trained in PyTorch</li>
-              <li>Modular Qt interface for uploading images and reviewing results</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Qt</span></div>
-          </article>
-          <article class="card">
-            <span class="meta">Dec 2024 – present</span>
-            <h3>Benchmarking tool for GAN and YOLO variants</h3>
-            <p>A component-based application that compares deep learning model variants on several datasets.</p>
-            <ul>
-              <li>Trains and fine-tunes GAN and YOLO variants on MNIST, COCO and CIFAR-10</li>
-              <li>Scores Inception score, precision, recall, diversity and inference time</li>
-              <li>Heatmaps, line graphs and bar charts for side-by-side comparison</li>
-            </ul>
-            <div class="tags"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">tkinter</span><span class="tag">Seaborn</span></div>
-          </article>
-          <article class="card">
-            <span class="meta">Jun – Oct 2024</span>
-            <h3>Real-time chicken farm monitoring and control</h3>
-            <p>An IoT system that tracks temperature, humidity and light in a chicken farm and lets the farmer control fans and heaters remotely.</p>
-            <ul>
-              <li>ESP32 sensor nodes publishing over MQTT</li>
-              <li>Python and Node.js back end with REST APIs</li>
-              <li>Live web dashboard in HTML, CSS and JavaScript</li>
-            </ul>
-            <div class="tags"><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">REST</span></div>
-          </article>
-          <article class="card">
-            <span class="meta">Aug 2023 – Feb 2024</span>
-            <h3>Retail data analysis and sales optimisation</h3>
-            <p>An analytics application that turns sales, customer and inventory data into pricing and stock decisions.</p>
-            <ul>
-              <li>Cleaned data from CSV, Excel and SQL sources</li>
-              <li>Linear regression pricing model to maximise revenue</li>
-              <li>Sales heatmaps and customer segmentation dashboards</li>
-            </ul>
-            <div class="tags"><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">SQL</span><span class="tag">Tableau</span></div>
-          </article>
-          <article class="card">
-            <span class="meta">Feb – Jun 2023</span>
-            <h3>E-commerce website</h3>
-            <p>A full-stack shop with product management, shopping cart, secure checkout and order tracking.</p>
-            <ul>
-              <li>Django back end with models for products, users, orders and payments</li>
-              <li>Stripe payment integration and RESTful APIs</li>
-              <li>Session-based cart, built-in authentication and authorisation</li>
-            </ul>
-            <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Stripe</span><span class="tag">Bootstrap</span><span class="tag">React</span></div>
-          </article>
-          <article class="card">
-            <span class="meta">2022 – 2023</span>
-            <h3>Three-phase AC generation control and monitoring</h3>
-            <p>Software and firmware that control a three-phase AC generator and display its output live.</p>
-            <ul>
-              <li>Real-time adjustment of frequency, voltage, current and phase angle</li>
-              <li>Python GUI linked to an Arduino over the serial port</li>
-              <li>Tested and debugged for accuracy and reliability</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">tkinter</span><span class="tag">C++</span><span class="tag">Arduino</span></div>
-          </article>
+      <article class="entry">
+        <div class="when">May 2017 – Jul 2019<br>Rawalakot, Pakistan</div>
+        <div>
+          <h3>Lab engineer and lecturer</h3>
+          <p class="org">University of the Poonch, Faculty of Engineering and Technology · contract</p>
+          <p class="body ink">The Dean described me as a highly motivated, disciplined and hardworking staff member whose positive approach earned significant respect among colleagues.</p>
+          <ul class="l">
+            <li>Ran labs for FPGA-based system design, digital signal processing, microprocessors and microcontrollers, data structures and algorithms, programming fundamentals, linear control systems and VHDL/HDL.</li>
+            <li>Lectured on FPGA-based system design.</li>
+            <li>Advised student projects on person identification by voice recognition (NLP) and on voice and data transmission using LiFi.</li>
+            <li>Served on committees for object-based education, the Pakistan Engineering Council, examinations and the Board of Studies.</li>
+          </ul>
         </div>
-        <p class="meta">Also delivered: infrared image classification at night, hand-gesture and handwritten-digit recognition, voice-based person identification, number-plate and text detection, eye-blink counting, a human-following robot, Wi-Fi home and industrial automation, HMI and biometric verification, and more than 50 other client and hobby projects.</p>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section id="experience">
-    <div class="wrap row">
-      <h2>Experience</h2>
-      <div class="stack">
-        <article class="job">
-          <div class="when">May 2024 – present<br>Penang, Malaysia</div>
-          <div>
-            <h3>PhD research scholar</h3>
-            <p class="org">Universiti Sains Malaysia</p>
-            <ul>
-              <li>Researching imaging and computer vision, with a focus on GAN-based data augmentation for animal farming.</li>
-              <li>Analysing deep and machine learning algorithms used in generative AI.</li>
-              <li>Built AI-driven robot control on ROS 1 and ROS 2.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="job">
-          <div class="when">Jul 2019 – present<br>Islamabad, Pakistan</div>
-          <div>
-            <h3>Python and AI software developer</h3>
-            <p class="org">Freelance</p>
-            <ul>
-              <li>Build AI models and connect them to Django and Flask web applications, with REST APIs and database integration.</li>
-              <li>Design database schemas and Power BI and Tableau dashboards for management decisions.</li>
-              <li>Develop Arduino, ESP32, ARM and Raspberry Pi systems using SPI, I2C, Wi-Fi, Bluetooth and RFID.</li>
-              <li>Explain model results to product managers and stakeholders so they can act on them.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="job">
-          <div class="when">May 2017 – Jul 2019<br>Rawalakot, Pakistan</div>
-          <div>
-            <h3>Lab engineer and lecturer</h3>
-            <p class="org">University of the Poonch, Rawalakot · Electrical Engineering</p>
-            <ul>
-              <li>Ran labs in FPGA system design, digital signal processing, microcontrollers, VHDL and control systems.</li>
-              <li>Advised student projects on voice-based person identification (NLP) and voice and data transmission over LiFi.</li>
-              <li>Served on committees for object-based education, the Pakistan Engineering Council, examinations and the Board of Studies.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="job">
-          <div class="when">From Aug 2016<br>Islamabad, Pakistan</div>
-          <div>
-            <h3>Lecturer in electronics</h3>
-            <p class="org">Prince Salman Institute of Technology, Sultana Foundation</p>
-          </div>
-        </article>
-        <article class="job">
-          <div class="when">Mar 2015 – May 2019<br>Rawalpindi, Pakistan</div>
-          <div>
-            <h3>Product design engineer</h3>
-            <p class="org">Australasia Technologies</p>
-            <ul>
-              <li>Designed products to customer specifications, including a programmable automation controller and touchscreen and mobile GUIs.</li>
-              <li>Programmed and maintained production equipment: Siemens and Allen-Bradley PLCs, HMI, PAC, CNC and MCU.</li>
-              <li>Produced designs in AutoCAD, CorelDRAW, Photoshop, Tinkercad and SketchUp; estimated costs and set quality standards.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="job">
-          <div class="when">Oct 2013 – Mar 2015<br>Mirpur, AJK, Pakistan</div>
-          <div>
-            <h3>Junior lecturer</h3>
-            <p class="org">Mirpur University of Science and Technology</p>
-            <ul>
-              <li>Taught lab sessions, troubleshot and maintained lab equipment, and prepared result cards and CQI reports.</li>
-              <li>Designed a CNC-based ink printer for fabricating RFID sensors and a dip coater for making diodes.</li>
-              <li>Calculated the department's electrical load for a solar panel installation.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap row">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div><h3>AI and computer vision</h3><div class="tags"><span class="tag">GANs</span><span class="tag">YOLO</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Image processing</span></div></div>
-        <div><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">C++</span><span class="tag">Embedded C</span><span class="tag">MicroPython</span><span class="tag">JavaScript</span><span class="tag">NumPy</span><span class="tag">Pandas</span></div></div>
-        <div><h3>Web and data</h3><div class="tags"><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">HTML and CSS</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span></div></div>
-        <div><h3>Embedded and robotics</h3><div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">Raspberry Pi</span><span class="tag">ARM</span><span class="tag">ROS 1 and 2</span><span class="tag">MQTT</span><span class="tag">SPI and I2C</span><span class="tag">PLC and HMI</span><span class="tag">FPGA and VHDL</span></div></div>
-        <div><h3>Design and simulation tools</h3><div class="tags"><span class="tag">Proteus</span><span class="tag">Multisim</span><span class="tag">OrCAD</span><span class="tag">PCB Eagle</span><span class="tag">Wokwi</span><span class="tag">AutoCAD</span><span class="tag">Xilinx ISE</span><span class="tag">Wireshark</span></div></div>
-        <div><h3>Writing and languages</h3><div class="tags"><span class="tag">LaTeX</span><span class="tag">Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">English B2–C1</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="wrap row">
-      <h2>Education</h2>
-      <div class="stack">
-        <article class="edu">
-          <div class="meta">May 2024 – present</div>
-          <div>
-            <h3>PhD, Imaging and Computer Vision</h3>
-            <p>Universiti Sains Malaysia, Penang. Research on GAN-based data augmentation and its applications in animal farming.</p>
-          </div>
-        </article>
-        <article class="edu">
-          <div class="meta">2014 – 2017<br>Degree conferred Nov 2021</div>
-          <div>
-            <h3>MSc Electrical Engineering · CGPA 3.82 / 4.00</h3>
-            <p>Mirpur University of Science and Technology. Thesis: unconstrained face recognition using infrared images. It built 3D face models from frontal images to synthesise virtual poses, then compared classical and deep learning algorithms on infrared images. Thesis mark 90%.</p>
-          </div>
-        </article>
-        <article class="edu">
-          <div class="meta">2009 – 2013</div>
-          <div>
-            <h3>BSc Electrical Engineering · CGPA 3.65 / 4.00</h3>
-            <p>Mirpur University of Science and Technology, on an AJ&amp;K Merit Scholarship. Final year project: integrating renewable energy sources for hybrid train operation, using piezoelectric generators, small wind turbines and solar panels. It received ICT R&amp;D funding in 2012.</p>
-          </div>
-        </article>
-        <article class="edu">
-          <div class="meta">Awarded Apr 2010</div>
-          <div>
-            <h3>Diploma of Associate Engineer, Electronics Technology</h3>
-            <p>Punjab Board of Technical Education, Lahore. Grade A-1, 2815 of 3350 marks.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="recognition">
-    <div class="wrap row">
-      <h2>Certificates and recognition</h2>
-      <div class="certs">
-        <div class="cert"><span class="y">2025</span><span>Best Paper Award, RoViSP 2025</span></div>
-        <div class="cert"><span class="y">2024</span><span>Committee member, 1NEEPC 2024, Universiti Sains Malaysia</span></div>
-        <div class="cert"><span class="y">2024</span><span>Participant, Malaysia Inventor and Innovator Convention (MyIIC)<small>Universiti Sains Malaysia, 8–10 December</small></span></div>
-        <div class="cert"><span class="y">2024</span><span>AI Robotics Workshop<small>Universiti Sains Malaysia, December</small></span></div>
-        <div class="cert"><span class="y">2024</span><span>Workshops on stochastic modelling and Markov chains in AI, and on writing a systematic literature review<small>School of Electrical and Electronic Engineering, USM</small></span></div>
-        <div class="cert"><span class="y">&nbsp;</span><span>Generative AI fundamentals<small>Intel Digital Readiness Programme, Malaysia</small></span></div>
-        <div class="cert"><span class="y">2023</span><span>Code in Place, Python<small>Stanford University, April–June</small></span></div>
-        <div class="cert"><span class="y">2023</span><span>HTML, CSS and JavaScript for web developers<small>The Digital Adda</small></span></div>
-        <div class="cert"><span class="y">2021</span><span>The Complete Mathematics for Software Developers<small>Udemy</small></span></div>
-        <div class="cert"><span class="y">&nbsp;</span><span>Journey into Artificial Intelligence<small>Vitrox Academy and V-One</small></span></div>
-        <div class="cert"><span class="y">2014</span><span>Best management award, Mirpur University of Science and Technology<small>Plus participation in the Punjab International IT, Science and Technology Expo, National ICT R&amp;D Fund</small></span></div>
-        <div class="cert"><span class="y">2013</span><span>First position, Proto-Tech competition, TechFest '13<small>GIKI Institute, 14 April</small></span></div>
-        <div class="cert"><span class="y">2012</span><span>Four-week practical training, WAPDA Hydel Training Centre Mangla<small>Transformers, switchyard, protection relays and generators</small></span></div>
-        <div class="cert"><span class="y">2011</span><span>Six-week internship, Pakistan Telecommunication Company Ltd, Islamabad</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap row">
-      <h2>Contact</h2>
-      <div class="stack">
-        <p class="lede" style="max-width:56ch">I am open to roles in computer vision, applied AI and embedded systems, and to research collaborations.</p>
-        <div class="cta" style="margin-top:0">
-          <a class="btn" id="mailto" href="mailto:zrmughal214@gmail.com">Email me</a>
-          <span class="mail" id="addr">zrmughal214@gmail.com</span>
-          <button class="btn ghost" id="copy" type="button">Copy address</button>
+      <article class="entry">
+        <div class="when">From Aug 2016<br>Islamabad, Pakistan</div>
+        <div>
+          <h3>Lecturer in electronics</h3>
+          <p class="org">Prince Salman Institute of Technology, Sultana Foundation</p>
+          <p class="body">Appointed on 22 August 2016 to teach electronics at the institute.</p>
         </div>
-        <p class="meta">Based in Penang, Malaysia</p>
+      </article>
+
+      <article class="entry">
+        <div class="when">Mar 2015 – May 2019<br>Rawalpindi, Pakistan</div>
+        <div>
+          <h3>Product design engineer</h3>
+          <p class="org">Australasia Technologies</p>
+          <ul class="l">
+            <li>Designed and developed new products to customer specifications, including a programmable automation controller.</li>
+            <li>Developed GUIs for touchscreen panels and mobile apps.</li>
+            <li>Modified existing designs and gave technical support to manufacturing.</li>
+            <li>Programmed and maintained production-line equipment (HMI, PLC, PAC, CNC, MCU), working with RDC6344G controllers, Siemens 100, 200 and 310, and Allen-Bradley Micro820 and Micro850 PLCs.</li>
+            <li>Produced designs in AutoCAD, CorelDRAW, Photoshop, Tinkercad and SketchUp.</li>
+            <li>Estimated costs and set quality standards.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Oct 2013 – Mar 2015<br>Mirpur, AJK, Pakistan</div>
+        <div>
+          <h3>Junior lecturer (visiting)</h3>
+          <p class="org">Electrical Technology Department, Mirpur University of Science and Technology</p>
+          <p class="body ink">The department chairman wrote that I was a good teacher and colleague to work with.</p>
+          <ul class="l">
+            <li>Taught lab sessions, demonstrated experimental procedures, troubleshot and maintained lab equipment, and prepared result cards and CQI reports.</li>
+            <li>Designed a CNC-based ink printer for fabricating RFID sensors and a dip coater for fabricating electronic devices such as diodes.</li>
+            <li>Calculated the department's total electric load to plan a solar panel installation.</li>
+            <li>Served on the examination committee.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Projects</h2>
+    <div class="stack">
+      <div class="grid2">
+        <article class="card">
+          <span class="meta">Feb 2025 – present</span>
+          <h3>Automated PCB defect analysis</h3>
+          <p class="body">A modular desktop application that detects and classifies defects on printed circuit boards and writes a detailed report.</p>
+          <ul class="l">
+            <li>Collected and pre-processed the customer's PCB images covering many defect types.</li>
+            <li>Found short circuits, open circuits and missing holes with OpenCV edge detection and contour analysis, using mathematical calculations.</li>
+            <li>Trained a YOLO model in PyTorch to classify defects.</li>
+            <li>Built a Qt interface for uploading images and viewing results.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Qt</span><span class="tag">TensorFlow</span></div>
+        </article>
+        <article class="card">
+          <span class="meta">Dec 2024 – present</span>
+          <h3>Performance analysis of GAN and YOLO variants</h3>
+          <p class="body">A component-based application that compares deep learning model variants on different datasets and reports accuracy, training time and computational efficiency.</p>
+          <ul class="l">
+            <li>Implemented and fine-tuned GAN and YOLO variants in TensorFlow and PyTorch.</li>
+            <li>Integrated MNIST, COCO and CIFAR-10.</li>
+            <li>Wrote algorithms for Inception score, precision, recall, diversity and inference time.</li>
+            <li>Produced bar charts, line graphs and heatmaps with Matplotlib and Seaborn in a tkinter interface.</li>
+          </ul>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">tkinter</span><span class="tag">Seaborn</span></div>
+        </article>
+        <article class="card">
+          <span class="meta">Jun – Oct 2024</span>
+          <h3>Real-time chicken farm monitoring and control</h3>
+          <p class="body">An IoT system that monitors temperature, humidity and light in a chicken farm and controls fans and heaters from a web dashboard.</p>
+          <ul class="l">
+            <li>Designed and deployed the sensor network on ESP32 devices.</li>
+            <li>Collected and processed data with a Python and Node.js back end.</li>
+            <li>Used MQTT publish-subscribe messaging between devices and the cloud.</li>
+            <li>Built the real-time dashboard in HTML, CSS and JavaScript, with REST APIs for remote control.</li>
+          </ul>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">REST</span></div>
+        </article>
+        <article class="card">
+          <span class="meta">Aug 2023 – Feb 2024</span>
+          <h3>Retail data analysis and sales optimisation</h3>
+          <p class="body">An application that analyses sales, customer behaviour and inventory, then suggests pricing and stock actions.</p>
+          <ul class="l">
+            <li>Cleaned data from CSV, Excel and SQL databases, sales transactions, customer demographics and inventory logs.</li>
+            <li>Ran exploratory analysis of sales trends, customer preferences and inventory turnover.</li>
+            <li>Built a linear regression pricing model to maximise revenue.</li>
+            <li>Made sales heatmaps and customer segmentation charts in Matplotlib, Seaborn, Visio and Tableau.</li>
+          </ul>
+          <div class="tags"><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">SQL</span><span class="tag">Tableau</span></div>
+        </article>
+        <article class="card">
+          <span class="meta">Feb – Jun 2023</span>
+          <h3>E-commerce website</h3>
+          <p class="body">A full online shop with product browsing, secure checkout and order tracking.</p>
+          <ul class="l">
+            <li>Designed the Django back end with models for products, users, orders and payments.</li>
+            <li>Integrated Stripe for payments and used Django's authentication and authorisation.</li>
+            <li>Built a session-based shopping cart and RESTful APIs for products and users.</li>
+            <li>Developed the front end with HTML, CSS, JavaScript and Bootstrap.</li>
+          </ul>
+          <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Stripe</span><span class="tag">Bootstrap</span><span class="tag">React</span></div>
+        </article>
+        <article class="card">
+          <span class="meta">2022 – 2023</span>
+          <h3>Three-phase AC generation control and monitoring</h3>
+          <p class="body">A computer application that controls a three-phase AC generation system and shows its output live.</p>
+          <ul class="l">
+            <li>Designed the control algorithm for three-phase generation.</li>
+            <li>Let the operator adjust frequency, voltage, current and phase angle in real time.</li>
+            <li>Connected the controller and sensors to the software through serial port handling.</li>
+            <li>Tested and debugged for accuracy and reliability.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">tkinter</span><span class="tag">C++</span><span class="tag">Arduino</span></div>
+        </article>
+      </div>
+      <div>
+        <h4>Other delivered projects</h4>
+        <p class="body ink" style="margin-top:0">Infrared image classification at night, handwritten digit recognition, person identification by voice, hand gesture recognition, static and dynamic websites, stable fixture, V2V and V2I communication, text and number-plate detection, eye-blink identification and counting, edge detection, a human-following robot, Wi-Fi home and industrial automation, human-machine interfaces, biometric verification, multiple GUIs, and more than 50 other client and hobby projects.</p>
       </div>
     </div>
-  </section>
+  </div></section>
+
+  <div class="wrap pnav"><a class="btn ghost" href="#education">← Education</a><a class="btn" href="#skills">Next: Skills →</a></div>
+</div>
+
+<!-- ============================ SKILLS ============================ -->
+<div class="view" id="v-skills" hidden>
+  <div class="wrap ph">
+    <p class="eyebrow">Page 3 of 4 · Skills</p>
+    <h1>One engineer across models, web, hardware and data.</h1>
+    <p class="intro">I can take a problem from sensor or dataset to trained model to working application. Each group below lists the tools I use and the project or role where I used them.</p>
+  </div>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Technical skills</h2>
+    <div class="stack sm">
+      <div class="skill"><b>AI, deep learning and computer vision</b><div>
+        <div class="tags"><span class="tag">GANs and SRGAN</span><span class="tag">YOLO</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">Theano</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Image processing</span></div>
+        <p>Used in my PhD research on GAN data augmentation, the PCB defect detector, the GAN and YOLO benchmarking tool, and earlier work on infrared face recognition, gesture recognition and number-plate detection. Over seven years of experience in NLP, computer vision, deep learning and machine learning.</p></div></div>
+      <div class="skill"><b>Programming languages</b><div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">C++</span><span class="tag">Embedded C</span><span class="tag">MicroPython</span><span class="tag">JavaScript</span><span class="tag">VHDL</span></div>
+        <p>Python is my main language, for scripting, object-oriented design and AI. I am a proficient MATLAB user, write embedded C for microcontrollers, and use C++ for Arduino firmware.</p></div></div>
+      <div class="skill"><b>Scientific and data libraries</b><div>
+        <div class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">scikit-learn</span><span class="tag">Anaconda</span></div>
+        <p>Used for exploratory analysis, regression models and the interactive charts in the retail analytics and model benchmarking projects.</p></div></div>
+      <div class="skill"><b>Web development</b><div>
+        <div class="tags"><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">HTML5 and CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">jQuery</span><span class="tag">Stripe API</span></div>
+        <p>Full-stack work from the e-commerce site and the farm monitoring dashboard, including authentication, sessions, payments and AI model serving.</p></div></div>
+      <div class="skill"><b>Databases and visualisation</b><div>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Visio</span><span class="tag">Excel</span></div>
+        <p>Schema design, user roles and privileges, performance monitoring, and real-time dashboards for management.</p></div></div>
+      <div class="skill"><b>Desktop and mobile apps</b><div>
+        <div class="tags"><span class="tag">Qt</span><span class="tag">tkinter</span><span class="tag">Kivy</span></div>
+        <p>Interfaces for the PCB analyser, the benchmarking tool, the AC generator controller and retail analytics.</p></div></div>
+      <div class="skill"><b>Embedded systems and IoT</b><div>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">Raspberry Pi</span><span class="tag">ARM</span><span class="tag">MQTT</span><span class="tag">SPI</span><span class="tag">I2C</span><span class="tag">Ethernet</span><span class="tag">Wi-Fi</span><span class="tag">Bluetooth</span><span class="tag">RFID and NFC</span><span class="tag">Linux</span></div>
+        <p>Firmware, hardware bring-up and deployment, from the farm sensor network to home and industrial automation.</p></div></div>
+      <div class="skill"><b>Robotics</b><div>
+        <div class="tags"><span class="tag">ROS 1</span><span class="tag">ROS 2</span><span class="tag">AI robot vision</span></div>
+        <p>AI-based robot control from my PhD work, plus a human-following robot project and the AI Robotics Workshop at USM.</p></div></div>
+      <div class="skill"><b>Industrial automation</b><div>
+        <div class="tags"><span class="tag">Siemens PLC</span><span class="tag">Allen-Bradley Micro820 and Micro850</span><span class="tag">HMI</span><span class="tag">PAC</span><span class="tag">CNC</span><span class="tag">FPGA</span></div>
+        <p>From product design at Australasia Technologies, where I programmed and maintained production-line equipment.</p></div></div>
+      <div class="skill"><b>Simulation and design tools</b><div>
+        <div class="tags"><span class="tag">Proteus</span><span class="tag">Multisim</span><span class="tag">OrCAD</span><span class="tag">PCB Eagle</span><span class="tag">Express PCB</span><span class="tag">Wokwi</span><span class="tag">Xilinx ISE</span><span class="tag">emu8086</span><span class="tag">AutoCAD</span><span class="tag">Tinkercad</span><span class="tag">SketchUp</span><span class="tag">CorelDRAW</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Wireshark</span></div>
+        <p>Circuit, PCB and digital design, mechanical drawing, and network analysis.</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Professional skills</h2>
+    <div class="grid2">
+      <div class="card"><h3>Research</h3><p class="body">Literature reviews, experiment design and academic writing in LaTeX. Two review articles published in Q1 journals and a Best Paper Award.</p></div>
+      <div class="card"><h3>Teaching and mentoring</h3><p class="body">Taught electronics and programming labs at three institutions and advised student projects in voice recognition and LiFi.</p></div>
+      <div class="card"><h3>Client communication</h3><p class="body">Turning client requests into software requirements, prioritising features and explaining model results to non-specialists.</p></div>
+      <div class="card"><h3>Teamwork and organising</h3><p class="body">Committee member for a national postgraduate colloquium, university examination and Board of Studies committees, and a best management award in 2014.</p></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Languages</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>English (CEFR)</th><th>Listening</th><th>Reading</th><th>Speaking</th><th>Interaction</th><th>Writing</th></tr></thead>
+        <tbody><tr><td>Level</td><td>B2</td><td>C1</td><td>B2</td><td>B2</td><td>C1</td></tr></tbody>
+      </table>
+    </div>
+  </div></section>
+
+  <div class="wrap pnav"><a class="btn ghost" href="#experience">← Experience</a><a class="btn" href="#certification">Next: Certification →</a></div>
+</div>
+
+<!-- ============================ CERTIFICATION ============================ -->
+<div class="view" id="v-certification" hidden>
+  <div class="wrap ph">
+    <p class="eyebrow">Page 4 of 4 · Certification</p>
+    <h1>Awards, courses and training, documented.</h1>
+    <p class="intro">Every item on this page is backed by a certificate or letter. They are grouped by type, newest first, so the research awards and recent AI training come before the earlier technical and academic records.</p>
+  </div>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Research awards and conferences</h2>
+    <div>
+      <div class="cert"><span class="y">11–13 Dec 2026</span><div><strong>Oral presentation, CEII 2026</strong><small>9th Asia Conference on Cognitive Engineering and Intelligent Interaction, The Chinese University of Hong Kong, Shenzhen. Paper: BICOS GAN-based synthetic data augmentation for broiler behavior detection under extreme data scarcity (ID 278).</small></div></div>
+      <div class="cert"><span class="y">2–3 Sep 2025</span><div><strong><span class="tag award">Best Paper Award</span> RoViSP 2025</strong><small>13th International Conference on Robotics, Vision, Signal Processing and Power Applications. Vision, Image and Signal Processing track, for "Enhancing chicken behavior recognition with SRGAN-based synthetic data augmentation", with M. S. M. Asaari and H. Ibrahim. Awarded by the conference chair.</small></div></div>
+      <div class="cert"><span class="y">18 Sep 2024</span><div><strong>Certificate of appreciation, 1NEEPC 2024</strong><small>Presented "GAN-based image augmentation techniques in animal farming: a review" at the 1st National Electrical and Electronic Postgraduate Colloquium, USM. I also served on the organising committee.</small></div></div>
+      <div class="cert"><span class="y">8–10 Dec 2024</span><div><strong>Participant, Malaysia Inventor and Innovator Convention (MyIIC) 2024</strong><small>Universiti Sains Malaysia.</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Courses and workshops</h2>
+    <div>
+      <div class="cert"><span class="y">3, 5, 6 Dec 2024</span><div><strong>AI Robotics Workshop</strong><small>Certificate of completion, Universiti Sains Malaysia.</small></div></div>
+      <div class="cert"><span class="y">14 Aug 2024</span><div><strong>How to write a systematic literature review</strong><small>Technical workshop, School of Electrical and Electronic Engineering, USM.</small></div></div>
+      <div class="cert"><span class="y">7 Aug 2024</span><div><strong>Stochastic modelling and Markov chains in AI and machine learning</strong><small>Seminar, SERC, Universiti Sains Malaysia.</small></div></div>
+      <div class="cert"><span class="y">&nbsp;</span><div><strong>Generative AI: core concepts, techniques and applications</strong><small>Intel Digital Readiness Programme with the Ministry of Digital, Malaysia.</small></div></div>
+      <div class="cert"><span class="y">&nbsp;</span><div><strong>Journey into Artificial Intelligence</strong><small>Vitrox Academy and V-One.</small></div></div>
+      <div class="cert"><span class="y">Sep 2023</span><div><strong>HTML, CSS and JavaScript for web developers</strong><small>The Digital Adda, certificate DA/WEB/23/11708.</small></div></div>
+      <div class="cert"><span class="y">Apr–Jun 2023</span><div><strong>Code in Place, Python programming</strong><small>Stanford University. Covers the first half of CS106A: control flow, console programs, graphics and animation, lists and dictionaries. Verifiable online.</small></div></div>
+      <div class="cert"><span class="y">5 May 2021</span><div><strong>The Complete Mathematics for Software Developers</strong><small>Udemy, 6.5 hours of online study.</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Industry training and internships</h2>
+    <div>
+      <div class="cert"><span class="y">17 Sep – 12 Oct 2012</span><div><strong>Four-week practical training, WAPDA Hydel Training Centre, Mangla</strong><small>Hydro power station operation: dams, hydraulic turbines and generators, power and auto transformers, the 132/220 kV switchyard, earthing, protection relays, governors and excitation, DC batteries and fire protection.</small></div></div>
+      <div class="cert"><span class="y">11 Aug – 26 Sep 2011</span><div><strong>Six-week internship, Pakistan Telecommunication Company Ltd, Islamabad</strong><small>Under the Regional General Manager (TR). The company described me as extremely dedicated with a flair for creativity, and noted that I completed the project report with dedication.</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>University and competition awards</h2>
+    <div>
+      <div class="cert"><span class="y">2014</span><div><strong>Certificate of excellence for best management</strong><small>MUST, signed by the Director ORIC and Manager Research and Development, for outstanding contribution, dedication and sincerity.</small></div></div>
+      <div class="cert"><span class="y">23 Feb 2014</span><div><strong>Punjab International IT, Science and Technology Expo and Competitions</strong><small>Certificate of participation from the National ICT R&amp;D Fund, Ministry of Information Technology, Government of Pakistan.</small></div></div>
+      <div class="cert"><span class="y">14 Apr 2013</span><div><strong><span class="tag award">1st position</span> Proto-Tech competition, TechFest '13</strong><small>Ghulam Ishaq Khan Institute (GIKI), organised by SMEP. Also a certificate of participation in TechFest '13, the National Engineering Symposium for Industry and Society.</small></div></div>
+      <div class="cert"><span class="y">27 Apr 2013</span><div><strong>Illusion of Words seminar</strong><small>Presentation skills, dialogue and communication, MUST with Memar-e-Millat.</small></div></div>
+      <div class="cert"><span class="y">16–17 Feb 2013</span><div><strong>Strategic Time Management workshop</strong><small>Mirpur University of Science and Technology, by the Al Amanah Foundation.</small></div></div>
+      <div class="cert"><span class="y">1–3 Nov 2011</span><div><strong>IETEC '11, UET Lahore</strong><small>Participant in two events (including a design event), certified by the IET UET Chapter.</small></div></div>
+      <div class="cert"><span class="y">26–29 Nov 2010</span><div><strong>All Pakistan Electrical Engineering Conference</strong><small>Certificate of participation from IET Pakistan.</small></div></div>
+      <div class="cert"><span class="y">2009–2013</span><div><strong>AJ&amp;K Merit Scholarship</strong><small>Awarded to study electrical engineering at MUST.</small></div></div>
+      <div class="cert"><span class="y">2012</span><div><strong>ICT R&amp;D funding for the final year project</strong><small>"Integration of renewable energy sources for hybrid train operation."</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap row">
+    <h2>Early training and school awards</h2>
+    <div>
+      <div class="cert"><span class="y">16 May 2009</span><div><strong>Third position, annual ceremony 2009</strong><small>Swedish Institute of Technology, Rawalpindi (session 2008–09).</small></div></div>
+      <div class="cert"><span class="y">14 Feb 2009</span><div><strong>Certificate of merit: microcontroller programming in assembly language</strong><small>Swedish Institute of Technology, Rawalpindi.</small></div></div>
+      <div class="cert"><span class="y">16 May 2007</span><div><strong>100% attendance certificates</strong><small>Swedish Institute of Technology, Rawalpindi.</small></div></div>
+      <div class="cert"><span class="y">2005</span><div><strong>Carpenter training course</strong><small>National Training Board competency-based certificate, 22 Nov – 23 Dec 2005.</small></div></div>
+      <div class="cert"><span class="y">2003–2004</span><div><strong>One-year electronics trade certificate</strong><small>Government of Azad Jammu and Kashmir, National Occupational Skill Standard Grade III: 75% theory, 80% practical.</small></div></div>
+    </div>
+  </div></section>
+
+  <div class="wrap pnav"><a class="btn ghost" href="#skills">← Skills</a><a class="btn" href="#education">Back to Education</a></div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Zahid Ur Rahman</span>
-    <span>PhD researcher, Universiti Sains Malaysia</span>
+    <span>Zahid Ur Rahman · Penang, Malaysia</span>
+    <span><a href="mailto:zrmughal214@gmail.com" class="mail" id="addr">zrmughal214@gmail.com</a><button class="copy" id="copy" type="button">Copy email</button></span>
   </div>
 </footer>
 
 <script>
 (function () {
+  var names = ['education', 'experience', 'skills', 'certification'];
+  function show() {
+    var h = (location.hash || '').replace('#', '');
+    if (names.indexOf(h) < 0) h = 'education';
+    names.forEach(function (n) {
+      document.getElementById('v-' + n).hidden = (n !== h);
+    });
+    var links = document.querySelectorAll('.tabs a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-v') === h) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
   var btn = document.getElementById('copy');
   var addr = document.getElementById('addr');
   btn.addEventListener('click', function () {
     var text = addr.textContent.trim();
-    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy address'; }, 1800); }
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
     function fallback() {
       var r = document.createRange(); r.selectNodeContents(addr);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       btn.textContent = 'Press Ctrl+C';
     }
-    try {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } catch (e) { fallback(); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
   });
 })();
 </script>
