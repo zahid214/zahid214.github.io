@@ -148,7 +148,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .name { font-size: 19px; }
 }
 
-/* Evidence thumbnails, viewer, charts */
+/* Credentials thumbnails, viewer, charts */
 .evrow { display: flex; flex-direction: column; align-items: stretch; gap: 8px; align-self: start; }
 .evrow .meta { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .cites .evrow { margin-top: 12px; }
@@ -856,14 +856,14 @@ th.barh { width: 40%; }
   document.getElementById('n-docs').textContent = nDocs;
   document.getElementById('n-pdfs').textContent = nPdf;
 
-  // Evidence thumbnails
+  // Credentials thumbnails
   var hosts = document.querySelectorAll('.ev-host');
   Array.prototype.forEach.call(hosts, function (h) {
     var ids = h.getAttribute('data-evs').split(' ');
     h.className = 'evrow';
     var item = h.closest('.cites') ? null : h.closest('.entry, .cert, .skill');
     if (item && h.parentNode !== item) item.appendChild(h);
-    var lab = document.createElement('span'); lab.className = 'meta'; lab.textContent = 'Evidence'; h.appendChild(lab);
+    var lab = document.createElement('span'); lab.className = 'meta'; lab.textContent = 'Credentials'; h.appendChild(lab);
     ids.forEach(function (id) {
       if (!EV[id]) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'thumb'; b.setAttribute('data-id', id);
