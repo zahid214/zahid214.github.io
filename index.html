@@ -34,7 +34,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 p { margin: 0; }
-.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1200px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* Profile strip + tabs */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -76,8 +76,10 @@ ul.l { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; display: flex; f
 ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
 ul.plain li { padding-left: 16px; position: relative; }
 ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--muted); }
-.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; }
-.entry .when { font: 400 13px/1.6 var(--font-mono); color: var(--muted); padding-top: 5px; }
+.entry, .cert, .skill { display: grid; grid-template-columns: minmax(0, 1fr) 128px; column-gap: 28px; row-gap: 2px; grid-template-rows: auto 1fr; }
+.entry .when { grid-column: 1; grid-row: 1; font: 400 13px/1.6 var(--font-mono); color: var(--muted); margin-bottom: 4px; }
+.entry > div:nth-child(2) { grid-column: 1; grid-row: 2; min-width: 0; }
+.entry > .evrow, .cert > .evrow, .skill > .evrow { grid-column: 2; grid-row: 1 / span 2; }
 .card { background: var(--surface); border: 1px solid var(--line); padding: 22px; min-width: 0; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -110,15 +112,18 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .track { fill: var(--line); } .fill { fill: var(--accent); }
 
 /* Skills */
-.skill { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.skill { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.skill > b { grid-column: 1; grid-row: 1; margin-bottom: 8px; }
+.skill > div:nth-child(2) { grid-column: 1; grid-row: 2; min-width: 0; }
 .skill:last-child { border-bottom: 0; }
 .skill b { font-weight: 600; font-size: 15px; }
 .skill p { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
 /* Certificates */
-.cert { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.cert { padding-block: 14px; border-bottom: 1px solid var(--line); }
+.cert > div:nth-child(2) { grid-column: 1; grid-row: 2; min-width: 0; }
 .cert:last-child { border-bottom: 0; }
-.cert .y { font: 400 13px/1.6 var(--font-mono); color: var(--muted); }
+.cert .y { grid-column: 1; grid-row: 1; font: 400 13px/1.6 var(--font-mono); color: var(--muted); }
 .cert strong { font-weight: 600; font-size: 15px; }
 .cert small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 
@@ -137,16 +142,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 }
 @media (max-width: 560px) {
   .ph { padding-block: 32px 4px; }
-  .entry, .skill, .cert { grid-template-columns: minmax(0, 1fr); }
-  .entry .when { padding-top: 0; }
+  .entry, .skill, .cert { grid-template-columns: minmax(0, 1fr) 76px; column-gap: 14px; }
+  .thumb { width: 76px; height: 56px; }
   .pub { grid-template-columns: minmax(0, 1fr); }
   .name { font-size: 19px; }
 }
 
-/* Certificates thumbnails, viewer, charts */
-.evrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-.evrow .meta { margin-right: 4px; }
-.thumb { width: 92px; height: 66px; padding: 0; border: 1px solid var(--line); background: var(--surface); cursor: pointer; overflow: hidden; border-radius: 4px; position: relative; }
+/* Evidence thumbnails, viewer, charts */
+.evrow { display: flex; flex-direction: column; align-items: stretch; gap: 8px; align-self: start; }
+.evrow .meta { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cites .evrow { margin-top: 12px; }
+.thumb { width: 128px; height: 92px; padding: 0; border: 1px solid var(--line); background: var(--surface); cursor: pointer; overflow: hidden; border-radius: 4px; position: relative; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .thumb:hover { border-color: var(--accent); }
 .thumb .pdf { position: absolute; right: 3px; bottom: 3px; font: 500 10px/1 var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 3px 4px; border-radius: 2px; }
@@ -184,13 +190,14 @@ th.barh { width: 40%; }
 .dot.off { background: transparent; border: 1px solid var(--line); }
 .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .thumb { width: 76px; height: 56px; } .thumb .pdf { font-size: 9px; } }
 </style>
 
 <header class="top">
   <div class="wrap">
     <div class="id">
       <span class="name">Zahid Ur Rahman</span>
-      <span class="role">PhD researcher in computer vision · Electrical engineer · Python and AI developer</span>
+      <span class="role">PhD researcher in computer vision · Python and AI developer · Imaging · Electrical engineer</span>
     </div>
     <nav class="tabs" aria-label="Portfolio pages">
       <a href="#education" data-v="education">Education</a>
@@ -206,7 +213,7 @@ th.barh { width: 40%; }
 <div class="view" id="v-education" hidden>
   <div class="wrap ph">
     <p class="eyebrow">Page 1 of 4 · Education</p>
-    <h1>From electronics diploma to a PhD in computer vision.</h1>
+    <h1>From Electronics to a PhD in computer vision.</h1>
     <p class="intro">My education runs from a three-year electronics diploma, through a BSc and an MSc in electrical engineering, to a PhD at Universiti Sains Malaysia. Each step moved closer to image processing and machine learning, and the PhD work has produced journal papers and conference awards.</p>
   </div>
 
@@ -237,14 +244,14 @@ th.barh { width: 40%; }
         <p class="org">Universiti Sains Malaysia (USM), School of Electrical and Electronic Engineering</p>
         <p class="body ink">My research asks how to train accurate vision models when labelled images are hard to get. I use generative adversarial networks (GANs) to create synthetic training images and test whether they improve recognition, with animal farming as the application. Broiler chicken behavior is my main case study.</p>
         <ul class="l">
-          <li>Analysing deep and machine learning algorithms, particularly those used in generative AI.</li>
+          <li>Analyzing deep and machine learning algorithms, particularly those used in generative AI.</li>
           <li>Designing GAN-based data augmentation methods, including SRGAN-based synthetic images for behavior recognition.</li>
           <li>Built AI-driven robot control on ROS 1 and ROS 2.</li>
           <li>Wrote two literature reviews, now cited 111 times between them, and presented at national and international conferences.</li>
           <li>Joined USM events: committee member of the 1st National Electrical and Electronic Postgraduate Colloquium 2024, and participant in the Malaysia Inventor and Innovator Convention 2024.</li>
         </ul>
         <div class="tags" style="margin-top:14px"><span class="tag">GANs</span><span class="tag">Data augmentation</span><span class="tag">Behavior recognition</span><span class="tag">ROS 2</span><span class="tag">PyTorch</span></div>
-<div class="ev-host" data-evs="rovisp_award ceii neepc"></div>
+        <div class="ev-host" data-evs="rovisp_award ceii neepc"></div>
       </div>
     </div>
   </div></section>
@@ -260,7 +267,7 @@ th.barh { width: 40%; }
           <p class="body">A 32-page review of how GANs generate synthetic images for farming tasks, covering architectures, applications and open problems.</p>
         </div>
         <div class="cites"><span class="n">91</span>citations
-          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="100" height="8"/></svg></div>
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8"/><rect class="fill" width="100" height="8"/></svg><div class="ev-host" data-evs="scholar"></div></div>
       </article>
       <article class="pub">
         <div>
@@ -307,7 +314,7 @@ th.barh { width: 40%; }
         </ul>
       </div>
       <p class="meta">Google Scholar, captured 16 December 2026: 113 citations, h-index 2, i10-index 2. Quartiles as shown by Scholar's journal rankings.</p>
-<div class="ev-host" data-evs="scholar rovisp_paper"></div>
+
     </div>
   </div></section>
 
@@ -635,16 +642,16 @@ th.barh { width: 40%; }
     <div class="stack sm">
       <div class="skill"><b>AI, deep learning and computer vision</b><div>
         <div class="tags"><span class="tag">GANs and SRGAN</span><span class="tag">YOLO</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">Theano</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Image processing</span></div>
-        <p>Used in my PhD research on GAN data augmentation, the PCB defect detector, the GAN and YOLO benchmarking tool, and earlier work on infrared face recognition, gesture recognition and number-plate detection. Over seven years of experience in NLP, computer vision, deep learning and machine learning.</p></div></div>
+        <p>Used in my PhD research on GAN data augmentation, the PCB defect detector, the GAN and YOLO benchmarking tool, and earlier work on infrared face recognition, gesture recognition and number-plate detection. Over seven years of experience in NLP, computer vision, deep learning and machine learning.</p></div><div class="ev-host" data-evs="rovisp_award stochastic ceii"></div></div>
       <div class="skill"><b>Programming languages</b><div>
         <div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">C++</span><span class="tag">Embedded C</span><span class="tag">MicroPython</span><span class="tag">JavaScript</span><span class="tag">VHDL</span></div>
-        <p>Python is my main language, for scripting, object-oriented design and AI. I am a proficient MATLAB user, write embedded C for microcontrollers, and use C++ for Arduino firmware.</p></div></div>
+        <p>Python is my main language, for scripting, object-oriented design and AI. I am a proficient MATLAB user, write embedded C for microcontrollers, and use C++ for Arduino firmware.</p></div><div class="ev-host" data-evs="stanford udemy"></div></div>
       <div class="skill"><b>Scientific and data libraries</b><div>
         <div class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">scikit-learn</span><span class="tag">Anaconda</span></div>
         <p>Used for exploratory analysis, regression models and the interactive charts in the retail analytics and model benchmarking projects.</p></div></div>
       <div class="skill"><b>Web development</b><div>
         <div class="tags"><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">HTML5 and CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">jQuery</span><span class="tag">Stripe API</span></div>
-        <p>Full-stack work from the e-commerce site and the farm monitoring dashboard, including authentication, sessions, payments and AI model serving.</p></div></div>
+        <p>Full-stack work from the e-commerce site and the farm monitoring dashboard, including authentication, sessions, payments and AI model serving.</p></div><div class="ev-host" data-evs="webdev"></div></div>
       <div class="skill"><b>Databases and visualisation</b><div>
         <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Visio</span><span class="tag">Excel</span></div>
         <p>Schema design, user roles and privileges, performance monitoring, and real-time dashboards for management.</p></div></div>
@@ -653,10 +660,10 @@ th.barh { width: 40%; }
         <p>Interfaces for the PCB analyser, the benchmarking tool, the AC generator controller and retail analytics.</p></div></div>
       <div class="skill"><b>Embedded systems and IoT</b><div>
         <div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">Raspberry Pi</span><span class="tag">ARM</span><span class="tag">MQTT</span><span class="tag">SPI</span><span class="tag">I2C</span><span class="tag">Ethernet</span><span class="tag">Wi-Fi</span><span class="tag">Bluetooth</span><span class="tag">RFID and NFC</span><span class="tag">Linux</span></div>
-        <p>Firmware, hardware bring-up and deployment, from the farm sensor network to home and industrial automation.</p></div></div>
+        <p>Firmware, hardware bring-up and deployment, from the farm sensor network to home and industrial automation.</p></div><div class="ev-host" data-evs="microctl"></div></div>
       <div class="skill"><b>Robotics</b><div>
         <div class="tags"><span class="tag">ROS 1</span><span class="tag">ROS 2</span><span class="tag">AI robot vision</span></div>
-        <p>AI-based robot control from my PhD work, plus a human-following robot project and the AI Robotics Workshop at USM.</p></div></div>
+        <p>AI-based robot control from my PhD work, plus a human-following robot project and the AI Robotics Workshop at USM.</p></div><div class="ev-host" data-evs="robotics"></div></div>
       <div class="skill"><b>Industrial automation</b><div>
         <div class="tags"><span class="tag">Siemens PLC</span><span class="tag">Allen-Bradley Micro820 and Micro850</span><span class="tag">HMI</span><span class="tag">PAC</span><span class="tag">CNC</span><span class="tag">FPGA</span></div>
         <p>From product design at Australasia Technologies, where I programmed and maintained production-line equipment.</p></div></div>
@@ -849,12 +856,14 @@ th.barh { width: 40%; }
   document.getElementById('n-docs').textContent = nDocs;
   document.getElementById('n-pdfs').textContent = nPdf;
 
-  // Certificates thumbnails
+  // Evidence thumbnails
   var hosts = document.querySelectorAll('.ev-host');
   Array.prototype.forEach.call(hosts, function (h) {
     var ids = h.getAttribute('data-evs').split(' ');
     h.className = 'evrow';
-    var lab = document.createElement('span'); lab.className = 'meta'; lab.textContent = 'Certificates'; h.appendChild(lab);
+    var item = h.closest('.cites') ? null : h.closest('.entry, .cert, .skill');
+    if (item && h.parentNode !== item) item.appendChild(h);
+    var lab = document.createElement('span'); lab.className = 'meta'; lab.textContent = 'Evidence'; h.appendChild(lab);
     ids.forEach(function (id) {
       if (!EV[id]) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'thumb'; b.setAttribute('data-id', id);
